@@ -1,0 +1,7 @@
+{
+  "name": "NAME",
+  "website": "example.com",
+  "colours": { "background": "#0A0A0A", "text": "#FAFAFA", "accent": "#FF5500" },
+  "fonts": { "text": "/kit/fonts/geist.woff2", "mono": "/kit/fonts/geistmono.woff2" },
+  "notes": "Tone of voice, things to avoid, who has agreed to appear."
+}

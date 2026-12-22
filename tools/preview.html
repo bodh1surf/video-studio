@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf8><title>Preview</title><style>body{margin:0;background:#111;color:#eee;font:15px system-ui;display:flex;flex-direction:column;height:100vh}iframe{flex:1;border:0}nav{display:flex;gap:12px;padding:12px;align-items:center}input{flex:1}button{padding:8px 18px}</style>
+<iframe id=f></iframe><nav><button id=b>Play</button><input id=s type=range min=0 step=.01 value=0><span id=n></span></nav><audio id=a></audio><script type=module>
+const p=new URLSearchParams(location.search).get('v'),$=i=>document.getElementById(i),v=await(await fetch(`/${p}/video.json`)).json();$('s').max=v.duration;$('f').src=`/${p}/source/index.html`;
+const a=$('a');a.src=`/${p}/source/out/mix.wav`;let t=0,on=false,last=0,snd=false;a.oncanplay=()=>snd=true;
+$('b').onclick=()=>{on=!on;$('b').textContent=on?'Pause':'Play';if(snd){a.currentTime=t;on?a.play():a.pause()}last=performance.now()};$('s').oninput=()=>{t=+$('s').value;if(snd)a.currentTime=t};
+const w=$('f').contentWindow;(function k(now){if(on){t=snd?a.currentTime:t+(now-last)/1000;last=now;if(t>=v.duration-.02){t=0;if(snd){a.currentTime=0;a.play()}}$('s').value=t}$('n').textContent=t.toFixed(2)+'s';if(w.ready)w.renderAt(t);requestAnimationFrame(k)})(0)</script>

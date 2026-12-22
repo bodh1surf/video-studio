@@ -1,0 +1,7 @@
+{
+  "name": "Black Orange",
+  "website": "blackorange.ltd",
+  "colours": { "background": "#0A0A0A", "text": "#FAFAFA", "accent": "#FF5500" },
+  "fonts": { "text": "/kit/fonts/geist.woff2", "mono": "/kit/fonts/geistmono.woff2" },
+  "notes": "Plain English, no hype. Copy and figures come from the website word for word. Never alter Tim's photo. Do not name past employers or clients."
+}

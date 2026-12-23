@@ -30,6 +30,7 @@ Dismiss a "Must fix" line in `report.md` only when the pictures show it is harml
 ## Things the tool can't see
 
 - Text touching an object, or an object crossing a face
+- One object poking through another, above all through a face. Enlarge every close-up and look at the edges
 - A wrong number or word: read the word list in `report.md` against `research/notes.md`, line by line. The list misses anything painted on another canvas (phone screens, signs, 3D textures) and words of one or two characters. Read those in the `watch-*` pictures
 - A picture landing off its own beat: sound is checked against `timeline.json`, so look at the `hit-*` pictures. The hit should be on the middle frames
 - An empty or nearly still picture for more than about a second and a half
@@ -52,6 +53,8 @@ Dispatch a new subagent on the first draft that passes your own viewings, and an
 > 5. COULD BE NICER: at most five.
 > 6. The single strongest moment.
 > 7. Against the reference for polish: better, equal or worse, and why.
+
+For the last draft before rendering, send three critics with different eyes: a creative director, a viewer who has the sound off, and a 3D animator looking for objects passing through each other. If two of them would swipe at the same moment, fix that moment even if nobody calls it a must-fix.
 
 Check its claims against the pictures before acting: it can misread a still. If its answer to question 1 is wrong, the story isn't clear, whatever else it liked.
 

@@ -53,6 +53,7 @@ def run(out,query,pick=None,cc='gb',pages=9):
                 todo.sort(key=lambda u:(u!=site,not re.search(words,u),len(u))); u=todo.pop(0); seen.add(u)
                 try: pg.goto(u,wait_until='domcontentloaded',timeout=20000); pg.wait_for_timeout(2200)
                 except Exception as e: S.append(f'- Could not open {u}: {str(e)[:80]}'); continue
+                if re.search(r'security verification|verify you are (a )?human|not a bot|just a moment|access denied|enable javascript and cookies',(pg.title()+pg.evaluate('document.body?document.body.innerText.slice(0,600):""')).lower()): S.append(f'- BLOCKED {u}: showed a bot check, so nothing was taken from it. Use another official page.'); continue
                 site_host=host(pg.url) if len(seen)==1 else site_host
                 for t in() if len(seen)>1 else('Reject all','Reject All','Decline all','Decline','Necessary only','Only necessary','Use necessary cookies only','Refuse'):
                     try: pg.get_by_role('button',name=t,exact=True).first.click(timeout=250); pg.wait_for_timeout(400); break

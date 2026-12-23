@@ -25,6 +25,23 @@ Good: a croissant with five minutes left before the bin (a food-rescue app). Wea
 
 Six to eight scenes, each a **different kind of picture**: close-up, wide view, flat screen, crowd, number, one object alone. If the same object returns, change its size, angle or state.
 
+### Pace
+
+Something **transforms** every 1 to 1.5 seconds: a new object, a new state, a new view or a join. A blink or slow drift does not count. A scene longer than 3 seconds needs its own list of beats before you build it, like this:
+
+| Beat | What transforms |
+|---|---|
+| 0 | plate slams down, floor cracks |
+| 2 | number spins to 60 |
+| 4 | plate flips: the other side says 57 |
+| 6 | plate splits in two, a "?" is inside |
+
+Weak: the plate lands at 0 and only its number changes until 8. Hold still for up to a second after the biggest hit, and nowhere else.
+
+The opening scene has the most beats of all. The first frame already shows the whole object and the start of the words.
+
+### Each scene
+
 Every scene has: **one** thing to look at, **one** short line, **one** movement that matters, and a named object that carries it into the next scene. If a scene feels empty, make the main thing bigger before adding another thing. If it feels crowded, delete before shrinking.
 
 ## Joins
@@ -49,7 +66,6 @@ The two sides must match in position, size, angle and speed on the join itself. 
 - Things anticipate, move fast, then settle. `E.io` for travel, `E.out` for arrivals, `spring` for landings.
 - Big areas of bright and dark detail sweeping past quickly count as flashing. Use fewer, larger shapes or a slower camera.
 - A held line needs something alive beside it: a blink, a sway, a slow push in.
-- Aim for one clear change every second or two.
 
 ## Words
 

@@ -7,7 +7,7 @@
   sheet VIDEO [seconds ...]                 one picture of many frames, for checking
   audio VIDEO                               rebuild the sound
   draft VIDEO                               quick half-size version of the whole film, saved in source/out/
-  sample VIDEO --scenes a,b                 full-quality sample of those scenes, once with each music choice
+  sample VIDEO --scenes a,b                 full-quality sample of those scenes, once with each music choice (--quick: half size, to check it first)
   review VIDEO [--final]                    frames to look at and automatic checks, saved in source/out/review/
   library                                   download the free sound effects (once)
   render VIDEO                              sound, picture, checks and phone copy, saved in finals/
@@ -100,12 +100,15 @@ def cmd_sample(a):
     import build,numpy as np; from scipy.io import wavfile
     v=find(a.video); m=load(v/'video.json'); O=v/'source/out'; want=(a.scenes or '').split(','); tl=build.timeline(v)
     if not a.scenes or any(s not in tl.by for s in want): sys.exit('Use --scenes with names from timeline.json: '+', '.join(tl.by))
-    L,q=build.build(v,m,only=want)
+    L,q=build.build(v,m,only=want,draft=a.quick)
+    from sound import loudness
     for style in 'ab':
         cmd_audio(a,style); sr,x=wavfile.read(O/'mix.wav'); f=int(.03*sr); cut=[]
         for s in tl.scenes:
             if s['id'] in want: y=x[round(s['start']*sr):round((s['start']+s['seconds'])*sr)].astype(float); y[:f]*=np.linspace(0,1,f)[:,None]; y[-f:]*=np.linspace(1,0,f)[:,None]; cut.append(y)
-        wavfile.write(O/'sample.wav',sr,np.concatenate(cut).astype(x.dtype)); join(v,m,q,L,O/'sample.wav',O/f'sample-{style}.mp4'); print('Saved',(O/f'sample-{style}.mp4').relative_to(ROOT).as_posix())
+        y=np.concatenate(cut); top=np.iinfo(x.dtype).max if np.issubdtype(x.dtype,np.integer) else 1.; wavfile.write(O/'sample.wav',sr,y.astype(x.dtype))
+        g=min(10**((-14-loudness(O/'sample.wav')[0])/20),.85*top/np.abs(y).max()); wavfile.write(O/'sample.wav',sr,(y*g).astype(x.dtype))     # both choices equally loud, so neither wins on volume
+        join(v,m,q,L,O/'sample.wav',O/f'sample-{style}.mp4'); print('Saved',(O/f'sample-{style}.mp4').relative_to(ROOT).as_posix())
 def cmd_review(a): import review; v=find(a.video); m=load(v/'video.json'); sys.exit(0 if review.run(v,m,final(v,m) if a.final else v/'source/out/draft.mp4') else 1)
 def cmd_library(a):
     d=ROOT/'library/sfx-kit'
@@ -154,4 +157,4 @@ def cmd_check(a):
     sys.exit(0 if check(f,m) else 1)
 if __name__=='__main__':
     sys.stdout.reconfigure(encoding='utf8'); p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument('command',choices=['list','new','research','preview','sheet','audio','draft','sample','review','library','render','check','part'],metavar='COMMAND'); p.add_argument('video',nargs='?'); p.add_argument('rest',nargs='*')
-    p.add_argument('--format',choices=FORMATS,default='vertical'); p.add_argument('--seconds',type=float,default=8); p.add_argument('--pick',type=int); p.add_argument('--scenes'); p.add_argument('--final',action='store_true'); p.add_argument('--country',default='gb'); p.add_argument('--replace',action='store_true'); a=p.parse_args(); globals()['cmd_'+a.command](a)
+    p.add_argument('--format',choices=FORMATS,default='vertical'); p.add_argument('--seconds',type=float,default=8); p.add_argument('--pick',type=int); p.add_argument('--scenes'); p.add_argument('--final',action='store_true'); p.add_argument('--quick',action='store_true'); p.add_argument('--country',default='gb'); p.add_argument('--replace',action='store_true'); a=p.parse_args(); globals()['cmd_'+a.command](a)

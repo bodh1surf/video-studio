@@ -9,7 +9,8 @@ export async function film(url,share){
  Object.assign(S,share?await share(S):{});
  let at=0;const only=q.get('scenes')?.split(','),L=[];
  for(const s of tl.scenes){const x={...s,seconds:s.length*u,start:at,hits:Object.fromEntries(Object.entries(s.hits??{}).map(([k,v])=>[k,v*u]))};at+=x.seconds;L.push(x);
-  x.draw=!only||only.includes(s.id)?await(await import(new URL(`scenes/${s.id}.js`,url))).default(S):()=>{}}
+  const f=new URL(`scenes/${s.id}.js`,url),here=(!only||only.includes(s.id))&&(await fetch(f,{method:'HEAD'})).ok;if(!here&&!only)console.warn(`scenes/${s.id}.js is not made yet: left blank`);
+  x.draw=here?await(await import(f)).default(S):()=>{}}
  if(Math.abs(at-S.video.duration)>1e-3)throw Error(`timeline.json adds up to ${at}s but video.json says ${S.video.duration}s`);
  window.scenes=L.map(({id,start,seconds,hits})=>({id,start,seconds,hits}));
  S.start((t,tc)=>{const s=L.findLast(s=>tc>=s.start-1e-6)??L[0];s.draw(Math.min(s.seconds,Math.max(0,t-s.start)),s.hits,s.seconds)});

@@ -1,5 +1,5 @@
 """Pictures for films made of scenes: renders only what changed, using several browsers at once."""
-import hashlib,json,subprocess,sys,base64,os
+import hashlib,json,subprocess,sys,base64,os,time
 from pathlib import Path
 CHUNK=2.5      # seconds of film per piece
 def quality(m,draft): return dict(scale=.5,fps=30,blur=2) if draft else dict(scale=1,fps=m['fps'],blur=m['blur'])
@@ -43,7 +43,8 @@ def build(v,m,draft=False,only=None,workers=4):
             R.append(subprocess.Popen([sys.executable,str(Path(__file__).with_name('studio.py')),'part',str(v.relative_to(v.parents[2]).as_posix()),str(f)],stderr=subprocess.PIPE,text=True))
         err=[r.communicate()[1] for r in R]
     if any(not x[4].exists() for x in P): sys.exit('Picture failed: '+''.join(err)[-900:])
-    keep={x[4].name for d in(True,False) for x in pieces(v,m,quality(m,d))}
+    keep={x[4].name for x in P}     # clear out pieces nothing has used for a while; recent ones may belong to the other quality or an undo
     for f in (O/'pieces').glob('*.mp4'):
-        if f.name not in keep: f.unlink()
+        if f.name in keep: os.utime(f)
+        elif time.time()-f.stat().st_mtime>6*3600: f.unlink()
     L=O/'pieces.txt'; L.write_text(''.join(f"file 'pieces/{x[4].name}'\n" for x in P)); return L,q

@@ -16,3 +16,4 @@ Read this before every new idea. Add a dated line after each piece of feedback, 
 
 ## Feedback on films
 - Black Orange v1: "its really good". Then asked for a version 2 with more immersive transitions
+- A food-rescue film (December 2026): chose the playful plucked music over warm disco

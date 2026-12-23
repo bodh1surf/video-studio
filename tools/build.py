@@ -1,6 +1,19 @@
 """Pictures for films made of scenes: renders only what changed, using several browsers at once."""
 import hashlib,json,subprocess,sys,base64,os,time
 from pathlib import Path
+class Turn:
+    """One film renders at a time on this computer; the others wait. Windows lets go of the lock by itself if a render is stopped."""
+    def __enter__(self):
+        import tempfile
+        self.f=open(Path(tempfile.gettempdir())/'video-studio-render.lock','a+b'); told=False
+        try: import msvcrt
+        except ImportError: return self
+        while True:
+            try: self.f.seek(0); msvcrt.locking(self.f.fileno(),msvcrt.LK_NBLCK,1); return self
+            except OSError:
+                if not told: print('  waiting: another film is rendering',flush=True); told=True
+                time.sleep(3)
+    def __exit__(self,*_): self.f.close()
 CHUNK=2.5      # seconds of film per piece
 def quality(m,draft): return dict(scale=.5,fps=30,blur=2) if draft else dict(scale=1,fps=m['fps'],blur=m['blur'])
 def timeline(v): sys.path.insert(0,str(Path(__file__).resolve().parent.parent/'kit')); from timeline import Timeline; return Timeline(v/'source/timeline.json')
@@ -37,11 +50,11 @@ def build(v,m,draft=False,only=None,workers=4):
     for attempt in range(2):
         todo=[x for x in todo if not x[4].exists()]
         if not todo: break
-        W=min(workers,len(todo)); R=[]
+        W=min(workers,len(todo)); R=[]; turn=Turn().__enter__()
         for w in range(W):
             f=O/f'jobs{w}.json'; f.write_text(json.dumps(dict(q=q,jobs=[[a,n,str(o)] for _,_,a,n,o in todo[w::W]])))
             R.append(subprocess.Popen([sys.executable,str(Path(__file__).with_name('studio.py')),'part',str(v.relative_to(v.parents[2]).as_posix()),str(f)],stderr=subprocess.PIPE,text=True))
-        err=[r.communicate()[1] for r in R]
+        err=[r.communicate()[1] for r in R]; turn.__exit__()
     if any(not x[4].exists() for x in P): sys.exit('Picture failed: '+''.join(err)[-900:])
     keep={x[4].name for x in P}     # clear out pieces nothing has used for a while; recent ones may belong to the other quality or an undo
     for f in (O/'pieces').glob('*.mp4'):

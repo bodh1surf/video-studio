@@ -10,7 +10,7 @@ Write three ideas in `research/notes.md`, each as: **main object, story in one s
 - Look, movement and sound differ from every earlier film (`studio.py list`, then `sheet VIDEO` for each finished one and look at its `source/out/sheet.png`)
 - It is entertaining with the brand name removed, and pointless with a rival's name put in
 
-Good: a croissant with five minutes left before the bin (a food-rescue app). Weak: "watch your progress climb" over a tour of features (any fitness app).
+Good: a croissant with five minutes left before the bin (a food-rescue app). Weak: "see all your money in one place" over a tour of features (any budget app).
 
 ## The shape of 61 seconds
 
@@ -29,7 +29,7 @@ Six to eight scenes, each a **different kind of picture**: close-up, wide view, 
 
 Write five different opening lines and first pictures, then choose. The winner does all of these:
 
-- **Opens a question** the viewer needs answered, about them or about something about to go wrong. "Who made your jeans?" and "This croissant has 5 minutes left" do; "This town made jeans" is a calm statement
+- **Opens a question** the viewer needs answered, about them or about something about to go wrong. "This croissant has 5 minutes left" and "Who read your letter first?" do; "This island makes honey" is a calm statement
 - **Shows the real product or the main object** big in the first frame, good enough to want
 - **Changes the whole picture three times by second 2** (colour, object, state or view), each on a beat. A slow camera move does not count
 - **Pays off a small surprise by second 4** (a word turning into another, a sudden loss), while the big question stays open until the signature moment
@@ -42,12 +42,12 @@ Something **transforms** every 1 to 1.5 seconds: a new object, a new state, a ne
 
 | Beat | What transforms |
 |---|---|
-| 0 | plate slams down, floor cracks |
-| 2 | number spins to 60 |
-| 4 | plate flips: the other side says 57 |
-| 6 | plate splits in two, a "?" is inside |
+| 0 | parcel slams down, table cracks |
+| 2 | its label spins to "LATE" |
+| 4 | parcel flips: the other side is torn open |
+| 6 | it bursts, and a smaller parcel is inside |
 
-Weak: the plate lands at 0 and only its number changes until 8. Hold still for up to a second after the biggest hit, and nowhere else.
+Weak: the parcel lands at 0 and only its label changes until 8. Hold still for up to a second after the biggest hit, and nowhere else.
 
 The opening scene has the most beats of all. The first frame already shows the whole object and the start of the words.
 
@@ -57,7 +57,7 @@ At any moment there is **one** thing to look at, **one** short line and **one** 
 
 ### The surprise
 
-The strongest endings change what you thought you were watching: the valley was the knee of a pair of jeans. Aim for one, hold it at least a second, and frame it so the clue still reads at phone size.
+The strongest endings change what you thought you were watching: the snowy city was inside a paperweight on someone's desk. Aim for one, hold it at least a second, and frame it so the clue still reads at phone size.
 
 ## Joins
 

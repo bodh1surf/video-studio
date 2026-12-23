@@ -9,7 +9,7 @@ Turns a name into a 61-second vertical film that looks made for that one brand. 
 
 Everything happens in `~/video-studio`. Run commands there as `python tools/studio.py …` (`--help` lists them). Read `README.md`, `CLAUDE.md` and `taste.md` there first.
 
-**Resuming or changing a video?** Read its `research/progress.md` and carry on from the first unticked line. Change only the scenes involved: untouched scenes are reused automatically.
+**Resuming or changing a video?** Read its `research/progress.md` and carry on from the first unticked line. Change only the scenes involved: untouched scenes are reused automatically. If another film is rendering, the tools wait their turn, so don't start a second copy.
 
 **Changing a finished film?** Raise `version`, untick Review and Deliver in `progress.md` and write the request there. Then draft, review, render and run the final review as usual. Only a new idea or signature moment needs a new sample. A change of music alone renders no scenes again and needs no new draft critics, only the final review.
 

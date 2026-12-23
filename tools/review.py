@@ -57,7 +57,7 @@ def run(v,m,f):
         if t-last>.2: look.append((t,'sudden jump in the picture: a glitch, or meant?'))
         last=t
     # words
-    step=.1; T=np.arange(0,m['duration'],step); say={}
+    step=.1; T=np.arange(0,m['duration'],step); say={}; prev={}; small_off={}; spot={}
     with sync_playwright() as p:
         b,pg=page(p,v,m,'?scale=.25'); A=[]
         for i in range(0,len(T),40): A+=pg.evaluate('ts=>ts.map(t=>{renderAt(t,1);return window.texts})',[float(x) for x in T[i:i+40]])
@@ -65,13 +65,20 @@ def run(v,m,f):
     for t,L in zip(T,A):
         N=[x for x in L if not x.get('raw')]; L=N+[x for x in L if x.get('raw') and len(x['s'].strip())>2 and not any(min(x['r'],n['r'])>max(x['x'],n['x']) and min(x['b'],n['b'])>max(x['y'],n['y']) for n in N)]     # raw: drawn straight with g.fillText
         L=[x for x in L if x['a']>.75]
+        now={}
         for x in L:
-            say.setdefault(x['s'],[]).append(float(t))
-            if x['a']>.9 and not x.get('ui') and (x['x']<S[0]-2 or x['r']>S[2]+2 or x['y']<S[1]-2 or x['b']>S[3]+2) and x['r']>0 and x['x']<W: say.setdefault(('off',x['s']),[]).append((float(t),[round(x[k]) for k in('x','y','r','b')]))
+            say.setdefault(x['s'],[]).append(float(t)); spot.setdefault(x['s'],(x['x'],x['y'])); now[x['s']]=(x['x'],x['y'])
+            q=prev.get(x['s']); still=q is not None and abs(q[0]-x['x'])+abs(q[1]-x['y'])<12*sx     # text on its way in or out isn't being read yet
+            if not still or x['y']>=H: continue
+            if x['a']>.9 and not x.get('ui') and (x['x']<S[0]-2 or x['r']>S[2]+2 or x['y']<S[1]-2 or x['b']>S[3]+2) and x['r']>0 and x['x']<W: (small_off if x['b']-x['y']<45*sx else say).setdefault(('off',x['s']),[]).append((float(t),[round(x[k]) for k in('x','y','r','b')]))
+        prev=now
         for i,x in enumerate(L):
             for y in L[i+1:]:
                 ox=min(x['r'],y['r'])-max(x['x'],y['x']); oy=min(x['b'],y['b'])-max(x['y'],y['y'])
                 if ox>8 and oy>.25*min(x['b']-x['y'],y['b']-y['y']) and x['s']!=y['s'] and not x.get('ui') and not y.get('ui'): say.setdefault(('over',x['s'],y['s']),[]).append(float(t))
+    small_off={k:v for k,v in small_off.items() if len(v)>=4}
+    if small_off: look.append((min(v[0][0] for v in small_off.values()),'small text under TikTok\'s buttons, fine inside a phone screen if nobody needs to read it: '+', '.join(f'"{k[1]}"' for k in small_off)))
+    bare=lambda s:''.join('#' if c.isdigit() else c for c in s)
     words=[]
     for s,ts in say.items():
         if isinstance(s,tuple):
@@ -80,7 +87,8 @@ def run(v,m,f):
             continue
         need=max(.8,.4+.28*len(s.split())); on=len(ts)*step; words.append((ts[0],s,on))
         typing=any(isinstance(o,str) and o!=s and o.startswith(s) and -.05<=min(q)-ts[-1]<=.3 for o,q in say.items())     # a line being typed out letter by letter
-        if on<need and not typing: must.append((ts[0],f'"{s}" is readable for only {on:.1f}s; needs about {need:.1f}s'))
+        counting=any(isinstance(o,str) and o!=s and any(c.isdigit() for c in s) and bare(o).replace('#','')==bare(s).replace('#','') and abs(spot[o][1]-spot[s][1])<20 and (abs(min(q)-ts[-1])<=.3 or abs(ts[0]-max(q))<=.3) for o,q in say.items())     # a number counting up
+        if on<need and not typing and not counting: must.append((ts[0],f'"{s}" is readable for only {on:.1f}s; needs about {need:.1f}s'))
     # sound: every named moment should have a sound starting on it
     wav=v/'source/out/no-music.wav'; final=subprocess.run(['ffmpeg','-v','error','-i',str(f),'-ac','1','-ar','16000','-f','f32le','-'],capture_output=True).stdout; x=np.frombuffer(final,np.float32); hop=80
     def onset(x): # brightness-weighted rise in level, 5ms steps

@@ -60,6 +60,7 @@ At any moment there is **one** thing to look at, **one** short line and **one** 
 - **A picture of an idea is not enough.** Show the product itself working, large and readable, by about second 5 of the sample and second 20 of the film.
 - **Answer the opening question on screen with something specific.** "What did you pay last time?" ends with a price, not a slogan.
 - **Every transformation tells something new.** When the main object changes shape, the new shape is the next benefit: a tick becomes the timer it starts, the timer's ring becomes the chart.
+- **A phone screen never just sits there.** Something on it changes every second, and the part that matters is enlarged until its words are as big as a headline. Show a second benefit if the scene lasts over three seconds.
 - **End on what the viewer gains**, then the logo.
 - **Give the signature change time:** at least 1.5 seconds of visible change, then hold the result for a second at most.
 - **Keep the main object whole.** A cropped close-up of a plain part (a bar, a strap, an edge) looks like nothing is happening. The object fills at least a third of the space under the words.

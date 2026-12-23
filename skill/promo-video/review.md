@@ -20,7 +20,7 @@ Fix, draft again, look again. The viewings must be of the newest draft: a fix of
 **Ready to render** when:
 
 - Motion and Reading are done on the newest draft
-- a critic has seen a draft, and new pictures show each of its must-fix points gone
+- a critic has seen a draft, inspectors have seen every scene, and new pictures show each of their must-fix points gone
 - no must-fix is left
 
 If those fixes changed the story or a whole scene, send a new critic first (on the last draft, the three critics below count as this). Note in `progress.md` which draft each critic saw. The same applies after the final video's critic: fix, render again, look again.
@@ -57,6 +57,14 @@ Dispatch a new subagent on the first draft that passes your own viewings, and an
 For the last draft before rendering, send three critics with different eyes: a creative director, a viewer who has the sound off, and a 3D animator looking for objects passing through each other. If two of them would swipe at the same moment, fix that moment even if nobody calls it a must-fix.
 
 Check its claims against the pictures before acting: it can misread a still. If its answer to question 1 is wrong, the story isn't clear, whatever else it liked.
+
+## Scene inspectors
+
+Whole-film critics miss small things that make a film look cheap. On the first draft the critics are happy with, run `strips VIDEO` and send **one subagent per scene** with only that scene's `strips/` pictures and one sentence on what happens in it:
+
+> You are a senior animation supervisor doing the last frame-by-frame check of one scene. [Files, scene, what to ignore in a draft.] Look closely at every picture. Check: objects cutting through each other or a face; things appearing, vanishing or snapping without cause; floating objects and shadows that don't touch them; words touching or hidden by objects, or gone before they finish; hard straight edges; stalled moments; a screen contradicting itself; two states that disagree across a join. List at most eight faults with exact times, picture and place in the frame, "must fix" or "nicer", and a small specific fix. An empty list is fine.
+
+Send all the lists to one more subagent told to **refute** each claim from the pictures. Fix every "must fix" that survives, and each "nicer" that is safe. One change often causes the next fault (a bigger map rose through the shops standing on it), so look at the whole scene again after fixing it. Inspect again only the scenes you changed.
 
 ## The final video
 

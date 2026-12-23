@@ -9,6 +9,7 @@
   draft VIDEO                               quick half-size version of the whole film, saved in source/out/
   sample VIDEO --scenes a,b                 full-quality sample of those scenes, once with each music choice (--quick: half size, to check it first)
   review VIDEO [--final]                    frames to look at and automatic checks, saved in source/out/review/
+  strips VIDEO [--final]                    ten frames a second of every scene, for close inspection, saved in source/out/strips/
   library                                   download the free sound effects (once)
   render VIDEO                              sound, picture, checks and phone copy, saved in finals/
   check VIDEO                               re-run the checks on the finished file
@@ -114,6 +115,7 @@ def cmd_sample(a):
         y=np.concatenate(cut); top=np.iinfo(x.dtype).max if np.issubdtype(x.dtype,np.integer) else 1.; wavfile.write(O/'sample.wav',sr,y.astype(x.dtype))
         g=min(10**((-14-loudness(O/'sample.wav')[0])/20),.85*top/np.abs(y).max()); wavfile.write(O/'sample.wav',sr,(y*g).astype(x.dtype))     # both choices equally loud, so neither wins on volume
         join(v,m,q,L,O/'sample.wav',O/f'sample-{style}.mp4'); print('Saved',(O/f'sample-{style}.mp4').relative_to(ROOT).as_posix())
+def cmd_strips(a): import scene_strips; v=find(a.video); m=load(v/'video.json'); scene_strips.run(v,final(v,m) if a.final else None)
 def cmd_review(a): import review; v=find(a.video); m=load(v/'video.json'); sys.exit(0 if review.run(v,m,final(v,m) if a.final else v/'source/out/draft.mp4') else 1)
 def cmd_library(a):
     d=ROOT/'library/sfx-kit'
@@ -161,5 +163,5 @@ def cmd_check(a):
     if not f.exists(): sys.exit(f'{f.name} has not been rendered yet.')
     sys.exit(0 if check(f,m) else 1)
 if __name__=='__main__':
-    sys.stdout.reconfigure(encoding='utf8'); p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument('command',choices=['list','new','research','preview','sheet','audio','draft','sample','review','library','render','check','part'],metavar='COMMAND'); p.add_argument('video',nargs='?'); p.add_argument('rest',nargs='*')
+    sys.stdout.reconfigure(encoding='utf8'); p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument('command',choices=['list','new','research','preview','sheet','audio','draft','sample','review','strips','library','render','check','part'],metavar='COMMAND'); p.add_argument('video',nargs='?'); p.add_argument('rest',nargs='*')
     p.add_argument('--format',choices=FORMATS,default='vertical'); p.add_argument('--seconds',type=float,default=8); p.add_argument('--pick',type=int); p.add_argument('--scenes'); p.add_argument('--final',action='store_true'); p.add_argument('--quick',action='store_true'); p.add_argument('--country',default='gb'); p.add_argument('--replace',action='store_true'); a=p.parse_args(); globals()['cmd_'+a.command](a)

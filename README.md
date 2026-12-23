@@ -48,6 +48,7 @@ Each starts with `python tools/studio.py`. VIDEO can be part of a name, such as 
 | `sample VIDEO --scenes a,b` | Makes a short full-quality sample, once with each music style |
 | `draft VIDEO` | Makes a quick half-size version of the whole film |
 | `review VIDEO` | Checks for flashing, jumps, empty moments, hidden or rushed words and late sounds |
+| `strips VIDEO` | Ten frames a second of every scene, for finding small faults |
 | `library` | Downloads the free sound effects (once) |
 | `render VIDEO` | Makes the finished video, a no-music version, a cover and a phone copy, then checks them |
 | `check VIDEO` | Repeats the checks |

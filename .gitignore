@@ -4,3 +4,11 @@ out/
 .env
 .DS_Store
 Thumbs.db
+
+# Private by default: a video is only shared once it is listed here with a leading "!"
+videos/*
+!videos/black-orange/
+videos/black-orange/*
+!videos/black-orange/brand.json
+!videos/black-orange/2026-12-website-promo/
+library/

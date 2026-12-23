@@ -2,6 +2,7 @@
 
   list                                      every category, video and finished file
   new CATEGORY "TITLE" [--format vertical|square|wide] [--seconds 8]
+  research VIDEO "NAME or LINK" [--pick N]   gather facts, screens, colours and fonts
   preview VIDEO                             watch and scrub it in your browser
   sheet VIDEO [seconds ...]                 one picture of many frames, for checking
   audio VIDEO                               rebuild the sound
@@ -58,6 +59,10 @@ def cmd_preview(a):
     try:
         while True: time.sleep(1)
     except KeyboardInterrupt: pass
+def cmd_research(a):
+    import research; v=find(a.video)
+    if not a.rest: sys.exit('Add the app name or website link.')
+    research.run(v/'research',a.rest[0],a.pick,a.country)
 def cmd_sheet(a):
     from playwright.sync_api import sync_playwright
     from PIL import Image,ImageDraw
@@ -112,5 +117,5 @@ def cmd_check(a):
     if not f.exists(): sys.exit(f'{f.name} has not been rendered yet.')
     sys.exit(0 if check(f,m) else 1)
 if __name__=='__main__':
-    sys.stdout.reconfigure(encoding='utf8'); p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument('command',choices=['list','new','preview','sheet','audio','render','check','part'],metavar='COMMAND'); p.add_argument('video',nargs='?'); p.add_argument('rest',nargs='*')
-    p.add_argument('--format',choices=FORMATS,default='vertical'); p.add_argument('--seconds',type=float,default=8); p.add_argument('--replace',action='store_true'); a=p.parse_args(); globals()['cmd_'+a.command](a)
+    sys.stdout.reconfigure(encoding='utf8'); p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument('command',choices=['list','new','research','preview','sheet','audio','render','check','part'],metavar='COMMAND'); p.add_argument('video',nargs='?'); p.add_argument('rest',nargs='*')
+    p.add_argument('--format',choices=FORMATS,default='vertical'); p.add_argument('--seconds',type=float,default=8); p.add_argument('--pick',type=int); p.add_argument('--country',default='gb'); p.add_argument('--replace',action='store_true'); a=p.parse_args(); globals()['cmd_'+a.command](a)

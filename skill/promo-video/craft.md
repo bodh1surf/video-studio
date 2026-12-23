@@ -111,5 +111,5 @@ The end card is the one exception to seven words: brand name first, then one ins
 - Each scene is one file in `source/scenes/`, with its times in `timeline.json`. Shared objects and any shape used on both sides of a join go in `film.js` or a file beside it. `template/video/` shows the format; the headers of `kit/*` list the helpers.
 - A frame depends only on `t`: no clock, no `Math.random`, no stored state. Use `rnd(i)`.
 - Look at `sheet VIDEO 1.2 3.4 …` after every scene, before starting the next.
-- Real depth (three.js) suits objects and places. Flat drawing suits screens and type. Do at least the main object in depth.
+- Real depth (three.js) suits objects and places. Flat drawing suits screens and type. Do at least the main object in depth. For metal, set `envMap` on the material itself: three.js ignores `envMapIntensity` when the reflections come from `scene.environment`.
 - For worked examples: Black Orange (`videos/black-orange/`) has pages in 3D, a tunnel, a shatter and a number made of bricks. The Too Good To Go film, if it is on this computer, has a clay character, a rebuilt app screen, a folding street and a number made of food.

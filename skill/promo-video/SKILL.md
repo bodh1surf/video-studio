@@ -19,7 +19,7 @@ Create `research/progress.md` when the video starts, with these stages as tick b
 
 1. **Research.** Follow [research.md](research.md) until its checklist is full.
 2. **Idea.** Write three different ideas, pick one. See [craft.md](craft.md).
-3. **Sample.** Build the opening and the signature moment, then stop. See below.
+3. **Sample.** Build the opening, the product doing its job and the signature moment, then stop. See below.
 4. **Build** the rest as separate scenes, drafting often. See [craft.md](craft.md).
 5. **Review** in rounds until no must-fix fault is left. Follow [review.md](review.md).
 6. **Deliver.** See below.
@@ -77,5 +77,6 @@ Then ask what they would change, and add the answer to `taste.md`.
 - You are about to call it finished without having looked at pictures from **this** version
 - The idea would still work with a rival's logo on it
 - More than eight scenes, or scenes that read as a list of features
+- The film never shows the product working
 - You can't name the one moment people would send to a friend
 - Only you have reviewed it

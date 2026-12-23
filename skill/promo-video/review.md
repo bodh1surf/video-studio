@@ -17,12 +17,20 @@ Write each fault in `progress.md` with its time, what is visible, and a label:
 
 Fix, draft again, look again. The viewings must be of the newest draft: a fix often moves the fault somewhere else.
 
-**Finished** when all three viewings are done on the current version and no must-fix is left. After five rounds, stop and tell the user exactly what remains.
+**Ready to render** when:
+
+- Motion and Reading are done on the newest draft
+- a critic has seen a draft, and new pictures show each of its must-fix points gone
+- no must-fix is left
+
+If those fixes changed the story or a whole scene, send a new critic first. Note in `progress.md` which draft each critic saw. The same applies after the final video's critic: fix, render again, look again.
+
+Dismiss a "Must fix" line in `report.md` only when the pictures show it is harmless, and write the reason in `progress.md`. After five rounds, stop and tell the user exactly what remains.
 
 ## Things the tool can't see
 
 - Text touching an object, or an object crossing a face
-- A wrong number or word: read the word list in `report.md` against `research/notes.md`, line by line
+- A wrong number or word: read the word list in `report.md` against `research/notes.md`, line by line. The list misses anything painted on another canvas (phone screens, signs, 3D textures) and words of one or two characters. Read those in the `watch-*` pictures
 - A picture landing off its own beat: sound is checked against `timeline.json`, so look at the `hit-*` pictures. The hit should be on the middle frames
 - An empty or nearly still picture for more than about a second and a half
 - The same object, same size, same angle, returning again and again

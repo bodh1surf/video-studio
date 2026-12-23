@@ -5,6 +5,8 @@ python tools/studio.py new "Brand" "Working title" --seconds 61
 python tools/studio.py research VIDEO "NAME or LINK"
 ```
 
+A NAME only searches the App Store. If the brand isn't an app, or the list shows other companies, find its official website and pass that LINK instead. Use `--pick N` only when the right app is in the list.
+
 `research` saves `summary.md`, store screenshots, website captures, colours, fonts and an `overview.png` in the video's `research/`. Look at `overview.png` and at the main screens one by one.
 
 If several products match, ask which one: that question is worth stopping for. If a page refuses, use another official page. Never work around logins or blocks, and never use unofficial downloads.

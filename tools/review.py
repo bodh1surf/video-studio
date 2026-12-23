@@ -21,6 +21,8 @@ def flashing(v,fps):
 def run(v,m,f):
     from PIL import Image,ImageDraw; from playwright.sync_api import sync_playwright; from studio import page,ROOT; import build
     if not f.exists(): sys.exit(f'{f.name} does not exist yet: run draft or render first.')
+    src=[p for p in (v/'source').rglob('*') if p.is_file() and 'out' not in p.relative_to(v/'source').parts]+([] if 'finals' in f.parts else [*(ROOT/'kit').glob('*.js'),*(ROOT/'kit').glob('*.py')])
+    if max(p.stat().st_mtime for p in src)>f.stat().st_mtime: sys.exit(f'{f.name} is older than the source: run draft or render again first.')
     O=v/'source/out/review'; shutil.rmtree(O,ignore_errors=True); O.mkdir(parents=True); tl=build.timeline(v); must=[]; look=[]; info=[]
     W,H=m['width'],m['height']; sx,sy=W/1080,H/1920; S=(SAFE[0]*sx,SAFE[1]*sy,SAFE[2]*sx,SAFE[3]*sy) if H>W else (W*.05,H*.05,W*.95,H*.95)
     fps=30; w=64; h=round(w*H/W); V=frames(f,w,h,fps); D=len(V)/fps
@@ -68,7 +70,8 @@ def run(v,m,f):
             if s[0]=='over' and len(ts)>=2: must.append((ts[0],f'"{s[1]}" overlaps "{s[2]}" for {len(ts)*step:.1f}s'))
             continue
         need=max(.8,.4+.28*len(s.split())); on=len(ts)*step; words.append((ts[0],s,on))
-        if on<need: must.append((ts[0],f'"{s}" is readable for only {on:.1f}s; needs about {need:.1f}s'))
+        typing=any(isinstance(o,str) and o!=s and o.startswith(s) and -.05<=min(q)-ts[-1]<=.3 for o,q in say.items())     # a line being typed out letter by letter
+        if on<need and not typing: must.append((ts[0],f'"{s}" is readable for only {on:.1f}s; needs about {need:.1f}s'))
     # sound: every named moment should have a sound starting on it
     wav=v/'source/out/no-music.wav'; final=subprocess.run(['ffmpeg','-v','error','-i',str(f),'-ac','1','-ar','16000','-f','f32le','-'],capture_output=True).stdout; x=np.frombuffer(final,np.float32); hop=80
     def onset(x): # brightness-weighted rise in level, 5ms steps

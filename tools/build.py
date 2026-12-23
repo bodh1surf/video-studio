@@ -8,12 +8,12 @@ def pieces(v,m,q,only=None):
     """[(scene, piece number, start, frames, file)] in film order. A piece's name is a fingerprint of everything that can change it."""
     from studio import ROOT
     S=v/'source'; h=lambda *fs:hashlib.sha256(b''.join(p.read_bytes() for p in fs)).hexdigest()
-    shared=h(*sorted([*(ROOT/'kit').glob('*.js'),*S.glob('*.js'),S/'index.html',v.parent/'brand.json',*[p for p in S.rglob('*') if p.is_file() and 'assets' in p.parts]]))+json.dumps([q,{k:x for k,x in m.items() if k not in('version','duration','title')}])
+    shared=h(*sorted([*(ROOT/'kit').glob('*.js'),*S.glob('*.js'),S/'index.html',v.parent/'brand.json',*[p for p in S.rglob('*') if p.is_file() and 'assets' in p.parts]]))+json.dumps([q,{k:x for k,x in m.items() if k not in('version','duration','title','music','cover')}])
     out=[]; t=0; fps=q['fps']
     for s in timeline(v).scenes:
         a,b=round(t*fps),round((t+s['seconds'])*fps); t+=s['seconds']; s={k:x for k,x in s.items() if k!='start'}
         if only and s['id'] not in only: continue
-        n=max(1,round((b-a)/fps/CHUNK)); key=shared+json.dumps(s,sort_keys=True)+h(S/'scenes'/f"{s['id']}.js")
+        n=max(1,round((b-a)/fps/CHUNK)); key=shared+json.dumps(s,sort_keys=True)+(h(f) if (f:=S/'scenes'/f"{s['id']}.js").exists() else 'blank')
         for k in range(n):
             x,y=a+(b-a)*k//n,a+(b-a)*(k+1)//n; name=hashlib.sha256(f'{key}{x-a}{y-a}'.encode()).hexdigest()[:20]
             out.append((s['id'],k,x,y-x,S/'out/pieces'/f'{name}.mp4'))

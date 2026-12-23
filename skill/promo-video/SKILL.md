@@ -11,6 +11,8 @@ Everything happens in `~/video-studio`. Run commands there as `python tools/stud
 
 **Resuming or changing a video?** Read its `research/progress.md` and carry on from the first unticked line. Change only the scenes involved: untouched scenes are reused automatically.
 
+**Changing a finished film?** Raise `version`, untick Review and Deliver in `progress.md` and write the request there. Then draft, review, render and run the final review as usual. Only a new idea or signature moment needs a new sample.
+
 ## The six stages
 
 Create `research/progress.md` when the video starts, with these stages as tick boxes. Update it whenever a stage or review round ends: what is done, what was decided and why, what is next. Another chat must be able to continue from it alone.
@@ -26,7 +28,7 @@ Create `research/progress.md` when the video starts, with these stages as tick b
 
 The user judges it as a finished film, so make it one:
 
-- **Its own short film, 8 to 10 seconds: opening, `bridge`, signature moment.** While sampling, `timeline.json` holds only those scenes and `duration` in `video.json` is their total, so `draft` and `review` work on it. The two sit far apart in the full film, so `bridge` is a real join under a second long (see Joins in [craft.md](craft.md)): no cut, no blank frame. Remove it after the yes.
+- **Its own short film, 8 to 10 seconds: opening, `bridge`, signature moment.** While sampling, `timeline.json` holds only those scenes and `duration` in `video.json` is their total, so `draft` and `review` work on it. The two sit far apart in the full film, so `bridge` is a real join under a second long (see Joins in [craft.md](craft.md)): no cut, no blank frame. Remove it after the yes. Build the signature scene at the length and beats it will have in the film.
 - **Dense.** Write the list of beats for both scenes before building (see Pace in craft.md).
 - **Reviewed.** Go round `draft`, `review` and your own viewings at least twice, until no must-fix is left. Look hard for held pictures, words cropped or touching things, tiny labels, and smoke or glows that read as blobs.
 
@@ -38,7 +40,7 @@ Send one message containing, in this order:
 4. What they must know: missing material, not enough for 61 seconds, unofficial concept, permission needed
 5. The question: which sound, and is it a yes?
 
-Then **end the turn. Build nothing more until the user answers yes in chat.**
+Then **end the turn. Build nothing more until the user answers yes in chat.** Choosing a sound is not a yes. If they ask for a different idea or signature moment, change it and ask again. Tick Sample only when the yes arrives, with their words and the date beside it. When resuming without those words, ask before building.
 
 | Thought | Reality |
 |---|---|
@@ -48,20 +50,20 @@ Then **end the turn. Build nothing more until the user answers yes in chat.**
 | "They liked the last one" | This is a new idea for a new brand |
 | "They can still change it afterwards" | Changes after the build cost the most |
 
-One exception: the user says in chat that you should decide for them on this video. Then choose, record it in `progress.md`, and send the samples with the finished film.
+One exception: the user clearly says in chat to decide everything on this video without asking. "Just make it" or "be quick" does not count. Quote their words in `progress.md`, still build and review the sample, and put item 4 at the top of the delivery message with both samples. It never covers permission for real people, or publishing.
 
 ## Rules for every film
 
 - **61 seconds.** If the material can't fill it without padding, say so at the sample and offer the honest length.
-- **Facts** come from the brand's own pages, each with its source in `research/notes.md`. Example data in screens is invented.
+- **Facts** come from the brand's own pages, each with its source in `research/notes.md`. Only filler in a rebuilt screen may be invented (a sample user's entries, times, item names and item prices). Anything a viewer would take as a claim needs a source: savings, ratings, user counts, results, and any number shown large.
 - **People:** no real person's face, portrait, name or review unless the user says they have permission. Use a drawn character or an object.
-- **A brand the user doesn't own** gets a fan concept. The end card says so, and the film never speaks as the company. Rebuild its look; leave its photos and film out.
+- **Fan concepts.** Assume the brand is not the user's unless they have said in chat that they own it or have its approval; record their words in `notes.md`. If it isn't theirs, the film is a fan concept. The end card says so, and the film never speaks as the company. Rebuild its look; leave its photos and film out.
 - **Songs:** never download or bake in a commercial song. The film has its own score; songs get added in TikTok.
 - **Private by default.** Git ignores new videos. Ask before publishing, pushing or posting anything.
 
 ## Delivery
 
-Set `"music"` and `"cover"` in `video.json`, then run `render VIDEO` in the background (up to about 20 minutes). When its checks pass, run the final review in [review.md](review.md), then send:
+In `video.json`, set `"music"` to `"a"` or `"b"` as soon as the user chooses, and `"cover"` to a time in seconds, such as `1.0`. Then run `render VIDEO` in the background (up to about 20 minutes). When its checks pass, run the final review in [review.md](review.md), then send:
 
 - the phone copy, with links to the full video, the no-music version and the cover
 - a caption, 3 to 5 hashtags, and three song ideas looked up that day, with: "Pick from TikTok's own library, and keep an added song under a minute if you want Creator Rewards"

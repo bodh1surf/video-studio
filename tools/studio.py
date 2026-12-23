@@ -94,7 +94,7 @@ def scenes(v): return (v/'source/timeline.json').exists()
 def join(v,m,q,L,wav,out,crf=19):
     ff('-f','concat','-safe','0','-r',q['fps'],'-i',L,'-i',wav,'-map','0:v','-map','1:a','-c:v','libx264','-preset','fast','-crf',crf,'-maxrate','28M','-bufsize','40M','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-r',q['fps'],'-c:a','aac','-b:a','256k','-movflags','+faststart',out)
 def cmd_draft(a):
-    import build; v=find(a.video); m=load(v/'video.json'); cmd_audio(a); L,q=build.build(v,m,draft=True); O=v/'source/out'
+    import build; v=find(a.video); m=load(v/'video.json'); cmd_audio(a,m.get('music','a')); L,q=build.build(v,m,draft=True); O=v/'source/out'
     join(v,m,q,L,O/'mix.wav',O/'draft.mp4',23); print('Saved',(O/'draft.mp4').relative_to(ROOT).as_posix())
 def cmd_sample(a):
     import build,numpy as np; from scipy.io import wavfile
@@ -104,8 +104,13 @@ def cmd_sample(a):
     from sound import loudness
     for style in 'ab':
         cmd_audio(a,style); sr,x=wavfile.read(O/'mix.wav'); f=int(.03*sr); cut=[]
-        for s in tl.scenes:
-            if s['id'] in want: y=x[round(s['start']*sr):round((s['start']+s['seconds'])*sr)].astype(float); y[:f]*=np.linspace(0,1,f)[:,None]; y[-f:]*=np.linspace(1,0,f)[:,None]; cut.append(y)
+        N=[s['id'] for s in tl.scenes]
+        for i,s in enumerate(tl.scenes):
+            if s['id'] not in want: continue
+            y=x[round(s['start']*sr):round((s['start']+s['seconds'])*sr)].astype(float)
+            if i==0 or N[i-1] not in want: y[:f]*=np.linspace(0,1,f)[:,None]          # fade only where the film was cut
+            if i==len(N)-1 or N[i+1] not in want: y[-f:]*=np.linspace(1,0,f)[:,None]
+            cut.append(y)
         y=np.concatenate(cut); top=np.iinfo(x.dtype).max if np.issubdtype(x.dtype,np.integer) else 1.; wavfile.write(O/'sample.wav',sr,y.astype(x.dtype))
         g=min(10**((-14-loudness(O/'sample.wav')[0])/20),.85*top/np.abs(y).max()); wavfile.write(O/'sample.wav',sr,(y*g).astype(x.dtype))     # both choices equally loud, so neither wins on volume
         join(v,m,q,L,O/'sample.wav',O/f'sample-{style}.mp4'); print('Saved',(O/f'sample-{style}.mp4').relative_to(ROOT).as_posix())

@@ -7,7 +7,7 @@ Write three ideas in `research/notes.md`, each as: **main object, story in one s
 - The main object could belong only to this brand (its product, its shape, its ritual)
 - Someone or something wants something, and could fail to get it
 - One **signature moment** people would send to a friend, impossible in real life and obvious in half a second
-- Look, movement and sound differ from every earlier film (`studio.py list`, then look at their covers)
+- Look, movement and sound differ from every earlier film (`studio.py list`, then `sheet VIDEO` for each finished one and look at its `source/out/sheet.png`)
 - It is entertaining with the brand name removed, and pointless with a rival's name put in
 
 Good: a croissant with five minutes left before the bin (a food-rescue app). Weak: "watch your progress climb" over a tour of features (any fitness app).
@@ -16,11 +16,11 @@ Good: a croissant with five minutes left before the bin (a food-rescue app). Wea
 
 | Part | Time | Job |
 |---|---|---|
-| Hook | 0 to 3 | The main object, already in trouble or already strange, plus at most seven words. It moves from the first frame |
+| Hook | 0 to 3 | The main object, already in trouble or already strange, plus at most five words. It moves from the first frame |
 | Turn | to about 12 | What is at stake, then the brand arrives **by name** |
-| Proof | to about 35 | The product doing it: one real screen or object, used by a visible tap or hand |
-| Signature | about 35 to 48 | The biggest picture and the biggest sound |
-| Weight | to about 54 | One true number, made out of the film's own objects |
+| Proof | to about 35 | Two or three scenes: the product used by a visible tap or hand on one real screen (at most 10 seconds), then what that action causes in the film's world. One action and its result, not several features |
+| Signature | about 35 to 48 | A short build-up, then the signature moment as its own scene of 4 to 6 seconds: the biggest picture and the biggest sound |
+| Weight | to about 56 | One true number, made out of the film's own objects |
 | End card | last 5 | Brand name large, what to do in plain words, unofficial note, and a last frame that flows into the first |
 
 Six to eight scenes, each a **different kind of picture**: close-up, wide view, flat screen, crowd, number, one object alone. If the same object returns, change its size, angle or state.
@@ -42,7 +42,7 @@ The opening scene has the most beats of all. The first frame already shows the w
 
 ### Each scene
 
-Every scene has: **one** thing to look at, **one** short line, **one** movement that matters, and a named object that carries it into the next scene. If a scene feels empty, make the main thing bigger before adding another thing. If it feels crowded, delete before shrinking.
+At any moment there is **one** thing to look at, **one** short line and **one** movement that matters. Through a scene the same main object goes through its beats: change its state, view or size before adding a new object. A second line replaces the first, never joins it. A named object carries into the next scene. If a scene feels empty, make the main thing bigger before adding another thing. If it feels crowded, delete before shrinking.
 
 ## Joins
 
@@ -69,7 +69,9 @@ The two sides must match in position, size, angle and speed on the join itself. 
 
 ## Words
 
-One heavy display font, at most seven words at a time, on screen for at least a second plus a third of a second per word. Keep them inside x 70 to 960 and y 220 to 1500, with a plain colour behind and clear space from every object. Numbers and brand names stay whole and still while being read. Buttons to tap sit above y 1300.
+One heavy display font, at most seven words at a time, on screen for at least a second plus a third of a second per word. Keep them inside x 70 to 960 and y 220 to 1500, with a plain colour behind and clear space from every object. Time the whole sentence yourself: the review tool is more lenient and times each line separately. Numbers and brand names stay whole and still while being read. Buttons to tap sit above y 1300.
+
+The end card is the one exception to seven words: brand name first, then one instruction of at most five words, then a short note such as "Unofficial fan concept", smaller but readable on a phone. Hold all three together for at least 2 seconds.
 
 ## Sound
 

@@ -6,13 +6,18 @@ SAFE=(70,220,960,1500)      # left, top, right, bottom of the area clear of TikT
 def frames(f,w,h,fps=None): return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',str(f),'-vf',(f'fps={fps},' if fps else '')+f'scale={w}:{h}:flags=area','-pix_fmt','rgb24','-f','rawvideo','-'],capture_output=True,check=True).stdout,np.uint8).reshape(-1,h,w,3)
 def flashing(v,fps):
     """Photosensitivity: more than 3 flashes within a second over a quarter of the screen. A flash is a pair of opposite brightness jumps of 10% or more where the darker side is below 80%; strong reds count the same way."""
-    x=(v/255.); x=np.where(x<=.04045,x/12.92,((x+.055)/1.055)**2.4); L=x@[.2126,.7152,.0722]; s=x.sum(3)+1e-6; red=np.where(x[...,0]/s>=.8,np.maximum(0,x[...,0]-x[...,1]-x[...,2]),0); worst=(0,0)
+    x=(v/255.); x=np.where(x<=.04045,x/12.92,((x+.055)/1.055)**2.4); L=x@[.2126,.7152,.0722]; s=x.sum(3)+1e-6; red=np.where(x[...,0]/s>=.8,np.maximum(0,x[...,0]-x[...,1]-x[...,2]),0); found=[]
     for S,lim in((L,.8),(red*.5,9)):
         lo=hi=S[0].copy(); d=np.zeros(S[0].shape,int); turn=np.zeros(S.shape,bool)
         for i in range(1,len(S)):
             c=S[i]; up=(c-lo>=.1)&(lo<lim)&(d<=0); dn=(hi-c>=.1)&(c<lim)&(d>=0); turn[i]=up|dn; hi=np.where(up,c,np.maximum(hi,c)); lo=np.where(dn,c,np.minimum(lo,c)); lo=np.where(up,c,lo); hi=np.where(dn,c,hi); d=np.where(up,1,np.where(dn,-1,d))
-        n=np.cumsum(np.concatenate([np.zeros((1,*S[0].shape)),turn]),0); w=min(fps,len(S)); area=((n[w:]-n[:-w])>=7).mean((1,2)); k=int(area.argmax()); worst=max(worst,(float(area[k]),k/fps))
-    return worst
+        n=np.cumsum(np.concatenate([np.zeros((1,*S[0].shape)),turn]),0); w=min(fps,len(S)); area=((n[w:]-n[:-w])>=7).mean((1,2)); found.append(area)
+    area=np.maximum(*found); k=int(area.argmax()); out=[(float(area[k]),k/fps)]; bad=area>.25     # the worst moment, then every other separate one over the limit
+    while bad.any():
+        a=max(0,k-fps); bad[a:k+fps]=False
+        if not bad.any(): break
+        k=int(np.where(bad,area,0).argmax()); out.append((float(area[k]),k/fps))
+    return out
 def run(v,m,f):
     from PIL import Image,ImageDraw; from playwright.sync_api import sync_playwright; from studio import page,ROOT; import build
     if not f.exists(): sys.exit(f'{f.name} does not exist yet: run draft or render first.')
@@ -21,7 +26,7 @@ def run(v,m,f):
     fps=30; w=64; h=round(w*H/W); V=frames(f,w,h,fps); D=len(V)/fps
     if abs(D-m['duration'])>.06: must.append((0,f"length is {D:.2f}s, not {m['duration']}s"))
     # flashing, empty and still moments
-    area,t=flashing(V,fps); (must if area>.25 else info).append((t,f'flashing: {area:.0%} of the screen flashes more than 3 times in a second (limit 25%)'))
+    for area,t in flashing(V,fps): (must if area>.25 else info).append((t,f'flashing: {area:.0%} of the screen flashes more than 3 times in a second (limit 25%)'))
     G=V.astype(float).mean(3); mv=np.abs(np.diff(G,axis=0)).mean((1,2)); sm=np.convolve(mv,np.ones(fps)/fps,'valid'); det=np.array([np.abs(np.diff(x,axis=0)).mean()+np.abs(np.diff(x,axis=1)).mean() for x in G])
     def runs(ok,least):
         out=[];s=None
@@ -31,10 +36,15 @@ def run(v,m,f):
                 if (i-s)/fps>=least: out.append((s/fps,i/fps))
                 s=None
         return out
-    for a,b in runs(sm<.12,.4): must.append((a,f'nothing moves from {a:.1f}s to {b+1:.1f}s'))
+    ch=(np.abs(G[10:]-G[:-10])>3).mean((1,2))     # share of the picture that is different a third of a second later; film grain stays under 3
+    for a,b in runs(ch<.002,1.2): must.append((a,f'nothing moves from {a:.1f}s to {b+.33:.1f}s'))
     for a,b in runs(det<.9,.45): must.append((a,f'almost empty screen from {a:.1f}s to {b:.1f}s'))
-    j=np.where((mv>14)&(mv>3.5*np.concatenate([[1e9],mv[:-1]]))&(mv>2.2*np.concatenate([mv[1:],[1e9]])))[0]
-    for k in j: look.append((float((k+1)/fps),'sudden jump in the picture: a glitch or a hard cut?'))
+    P=np.pad(mv,2,constant_values=1e9); big=(mv>14)&(mv>3.5*P[1:-3])&(mv>2.2*P[3:-1])     # a hard cut, or an object that jumps for a frame or for good
+    small=(mv>2)&(mv>1.8*P[1:-3])&(mv>1.8*np.minimum(P[3:-1],P[4:])); last=-9
+    for k in np.where(big|small)[0]:
+        t=float((k+1)/fps)
+        if t-last>.2: look.append((t,'sudden jump in the picture: a glitch, or meant?'))
+        last=t
     # words
     step=.1; T=np.arange(0,m['duration'],step); say={}
     with sync_playwright() as p:
@@ -42,6 +52,7 @@ def run(v,m,f):
         for i in range(0,len(T),40): A+=pg.evaluate('ts=>ts.map(t=>{renderAt(t,1);return window.texts})',[float(x) for x in T[i:i+40]])
         b.close()
     for t,L in zip(T,A):
+        N=[x for x in L if not x.get('raw')]; L=N+[x for x in L if x.get('raw') and len(x['s'].strip())>2 and not any(min(x['r'],n['r'])>max(x['x'],n['x']) and min(x['b'],n['b'])>max(x['y'],n['y']) for n in N)]     # raw: drawn straight with g.fillText
         L=[x for x in L if x['a']>.75]
         for x in L:
             say.setdefault(x['s'],[]).append(float(t))

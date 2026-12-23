@@ -17,13 +17,15 @@ export async function stage(){
  const dot=(x,y,r)=>{glow(x,y,r*4.2,.42);g.fillStyle=C.accent;g.beginPath();g.arc(x,y,Math.max(0,r),0,7);g.fill()};
  // every line of text drawn is noted here, so the review can check it is on long enough, on screen and clear of TikTok's buttons
  const note=(s,x,y,w,h,a=1)=>{if(a<=.02)return;const m=g.getTransform(),P=[[x,y],[x+w,y],[x,y+h],[x+w,y+h]].map(([a,b])=>[(m.a*a+m.c*b+m.e)/K,(m.b*a+m.d*b+m.f)/K]),X=P.map(p=>p[0]),Y=P.map(p=>p[1]);(window.texts??=[]).push({s,x:Math.min(...X),y:Math.min(...Y),r:Math.max(...X),b:Math.max(...Y),a:a*g.globalAlpha})};
+ // words drawn directly with g.fillText are noted too, marked raw
+ const plain=g.fillText.bind(g);{g.fillText=(q,x,y,...o)=>{plain(q,x,y,...o);const m=g.measureText(q),n=(window.texts??=[]).length;if(String(q).trim().length>2){note(String(q),x-m.actualBoundingBoxLeft,y-m.actualBoundingBoxAscent,m.actualBoundingBoxLeft+m.actualBoundingBoxRight,m.actualBoundingBoxAscent+m.actualBoundingBoxDescent);if(window.texts.length>n)window.texts[n].raw=1}}}
  // words rise out of a mask at t0 and leave at t1. o: align 'c', col, wt, mono, max (shrinks to fit that width)
  const rise=(txt,x,y,sz,t,t0,t1=1e9,o={})=>{
   const M=()=>{font(sz,o.wt,o.mono);const gap=g.measureText(' ').width,ws=txt.split(' '),w=ws.map(q=>g.measureText(q).width);return{gap,ws,w,tot:w.reduce((a,b)=>a+b,0)+gap*(ws.length-1)}};
   let m=M();if(o.max&&m.tot>o.max){sz*=o.max/m.tot;m=M()}let cx=o.align==='c'?x-m.tot/2:x;
   {const i=m.ws.length-1;if(t>t0&&t<t1+.28)note(txt,cx,y-sz*.75,m.tot,sz*.95,Math.min(E.out(sg(t,t0+i*.07,t0+i*.07+.6)),1-E.in(sg(t,t1,t1+.28))))}
   m.ws.forEach((q,i)=>{const a=E.out(sg(t,t0+i*.07,t0+i*.07+.6)),b=E.in(sg(t,t1+i*.03,t1+i*.03+.28));
-   if(a>0&&b<1){g.save();g.beginPath();g.rect(cx-sz*.12,y-sz*1.02,m.w[i]+sz*.3,sz*1.36);g.clip();g.textAlign='left';g.fillStyle=o.col??C.text;g.translate(cx,y+(1-a)*sz*1.25-b*sz*1.4);g.rotate((1-a)*.07);g.fillText(q,0,0);g.restore()}
+   if(a>0&&b<1){g.save();g.beginPath();g.rect(cx-sz*.12,y-sz*1.02,m.w[i]+sz*.3,sz*1.36);g.clip();g.textAlign='left';g.fillStyle=o.col??C.text;g.translate(cx,y+(1-a)*sz*1.25-b*sz*1.4);g.rotate((1-a)*.07);plain(q,0,0);g.restore()}
    cx+=m.w[i]+m.gap})};
  // splits text into lines that fit a width
  const wrap=(txt,sz,max,wt=600)=>{font(sz,wt);const L=[];let l='';for(const w of txt.split(' ')){const n=l?l+' '+w:w;if(l&&g.measureText(n).width>max){L.push(l);l=w}else l=n}return[...L,l]};

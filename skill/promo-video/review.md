@@ -22,6 +22,8 @@ Fix, draft again, look again. The viewings must be of the newest draft: a fix of
 ## Things the tool can't see
 
 - Text touching an object, or an object crossing a face
+- A wrong number or word: read the word list in `report.md` against `research/notes.md`, line by line
+- A picture landing off its own beat: sound is checked against `timeline.json`, so look at the `hit-*` pictures. The hit should be on the middle frames
 - An empty or nearly still picture for more than about a second and a half
 - The same object, same size, same angle, returning again and again
 - The brand not being named until the last seconds

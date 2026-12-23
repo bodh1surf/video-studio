@@ -1,0 +1,50 @@
+# Review
+
+Run `draft VIDEO`, then `review VIDEO`. It measures flashing, empty moments, jumps, reading time, TikTok's button areas, overlapping words and late sounds, and writes `source/out/review/report.md` plus pictures. The tool finds what can be measured. The viewings find the rest.
+
+## Each round
+
+| Viewing | Pictures | Its one job |
+|---|---|---|
+| Motion | `join-*`, `hit-*`, `jump-*` | Objects passing through each other, snapping, popping in, or covering the thing you should be looking at |
+| Reading | `watch-*`, the word list in `report.md` | Every word, number and screen is right, readable, and makes sense with the sound off |
+| Fresh critic | see below | What someone who knows nothing sees |
+
+Write each fault in `progress.md` with its time, what is visible, and a label:
+
+- **Must fix:** wrong, unreadable, confusing, jarring, dull or unsafe
+- **Could be nicer:** taste. Change it only when it clearly helps
+
+Fix, draft again, look again. The viewings must be of the newest draft: a fix often moves the fault somewhere else.
+
+**Finished** when all three viewings are done on the current version and no must-fix is left. After five rounds, stop and tell the user exactly what remains.
+
+## Things the tool can't see
+
+- Text touching an object, or an object crossing a face
+- An empty or nearly still picture for more than about a second and a half
+- The same object, same size, same angle, returning again and again
+- The brand not being named until the last seconds
+- A promise the product doesn't keep (many shops in one bag, when one bag comes from one shop)
+- The object that matters being the same colour as its background
+
+## The fresh critic
+
+Dispatch a new subagent on the first draft that passes your own viewings, and another on the final video. Copy the pictures into an empty folder so it can't see the plan. Include `watch-*`, `join-*`, the word list, and a one-frame-a-second sheet of an earlier finished film as a bar for polish. If you have no subagent tool, say so in the delivery message.
+
+> You are a hard-to-please creative director. You did not make this film and know nothing about its intentions. Judge only what is on the screen. Read only files in FOLDER, change nothing, start no agents. [One line on each picture type. For a draft: ignore softness and grain.] The reference is a bar for polish; the style should not be similar.
+>
+> Look at every picture before writing. Under 500 words:
+> 1. In one sentence, what is it about and what does it want me to do?
+> 2. The second at which you would most likely swipe away, and why.
+> 3. The three weakest moments, with times.
+> 4. MUST FIX: anything wrong, unreadable, confusing, jarring, dull or unsafe, each with its time and visible evidence. Write "none" if there are none. Do not invent faults.
+> 5. COULD BE NICER: at most five.
+> 6. The single strongest moment.
+> 7. Against the reference for polish: better, equal or worse, and why.
+
+Check its claims against the pictures before acting: it can misread a still. If its answer to question 1 is wrong, the story isn't clear, whatever else it liked.
+
+## The final video
+
+`render` repeats the measured checks. Then run `review VIDEO --final`, look at the pictures again, and send the critic. A fault in one scene means re-rendering that scene only.

@@ -4,29 +4,34 @@ Every video lives here, grouped by category (usually a client). The animation, s
 
 ```
 videos/
-  black-orange/                  one folder per category
+  black-orange/                  one folder per category (usually a client)
     brand.json                   its colours, fonts, website and rules
     2026-12-website-promo/       one folder per video
       video.json                 title, version, size, length and words
-      finals/                    finished videos, plus phone copies
-      source/                    animation (film.js), sound (audio.py), images (assets/)
-      research/                  notes, facts and screenshots
-kit/        shared animation and sound building blocks
+      finals/                    finished videos, phone copies, cover
+      source/                    timeline.json, scenes/, audio.py, images (assets/)
+      research/                  facts with sources, screenshots, progress.md
+skill/      the promo-video skill: how a video gets made, start to finish
+taste.md    what the owner likes, updated after every video
+kit/        shared animation and sound building blocks, and fonts
 template/   the starting point copied for each new video
 tools/      the commands below
+library/    free sound effects (downloaded, not stored in git)
 ```
 
 ## Make a new video
 
-```powershell
-python tools/studio.py new "Black Orange" "Quick wins advert" --seconds 15
+In Claude Code, type `/promo-video` and a name or link:
+
+```
+/promo-video hevy
 ```
 
-Use a new category name to start a new client. Add `--format square` or `--format wide` for other shapes.
+You get a short moving sample with two sound choices. Say yes, or what to change, and the full 61-second video follows.
 
-1. For a new client, set the colours and website in `brand.json`.
-2. Change the words in `video.json`, and the scenes in `source/film.js`.
-3. `preview` it, then `render` it.
+## New videos stay on this computer
+
+Git ignores new video folders, so nothing is uploaded by accident. They are **not backed up** until you say one can be public or copy it somewhere yourself.
 
 ## Commands
 
@@ -35,14 +40,19 @@ Each starts with `python tools/studio.py`. VIDEO can be part of a name, such as 
 | Command | What it does |
 |---|---|
 | `list` | Shows every category, video and finished file |
-| `new CATEGORY "TITLE"` | Starts a video from the template |
+| `new CATEGORY "TITLE"` | Starts a video from the template. Add `--seconds 61`, or `--format square` or `wide` |
+| `research VIDEO "NAME or LINK"` | Gathers facts, screens, colours and fonts from official pages |
 | `preview VIDEO` | Plays it in your browser with a slider |
-| `sheet VIDEO` | Makes one picture showing many moments |
+| `sheet VIDEO [seconds]` | Makes one picture showing many moments |
 | `audio VIDEO` | Rebuilds the sound |
-| `render VIDEO` | Makes the finished video and a phone copy under about 25 MB, and checks both picture and sound |
+| `sample VIDEO --scenes a,b` | Makes a short full-quality sample, once with each music style |
+| `draft VIDEO` | Makes a quick half-size version of the whole film |
+| `review VIDEO` | Checks for flashing, jumps, empty moments, hidden or rushed words and late sounds |
+| `library` | Downloads the free sound effects (once) |
+| `render VIDEO` | Makes the finished video, a no-music version, a cover and a phone copy, then checks them |
 | `check VIDEO` | Repeats the checks |
 
-Finished videos are never overwritten. To make a new version, raise `version` in `video.json`.
+Only scenes that changed are rendered again. Finished videos are never overwritten: raise `version` in `video.json` for a new one.
 
 ## Setting up on another computer
 
@@ -64,4 +74,12 @@ npm install
 pip install -r requirements.txt
 ```
 
-Fonts: Geist and Geist Mono, under the SIL Open Font License.
+To add the skill to Claude Code, link it once:
+
+```powershell
+New-Item -ItemType Junction -Path "$HOME\.claude\skills\promo-video" -Target "$PWD\skill\promo-video"
+```
+
+## Licences
+
+Fonts are under the SIL Open Font License; each licence is in `kit/fonts/`. Sound effects come from Wyzowl's sfx-kit (CC0) and from code in this repo.

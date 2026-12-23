@@ -1,0 +1,73 @@
+# Craft
+
+## The idea
+
+Write three ideas in `research/notes.md`, each as: **main object, story in one sentence, what is at stake, signature moment, look, sound.** Pick the one that passes all of these:
+
+- The main object could belong only to this brand (its product, its shape, its ritual)
+- Someone or something wants something, and could fail to get it
+- One **signature moment** people would send to a friend, impossible in real life and obvious in half a second
+- Look, movement and sound differ from every earlier film (`studio.py list`, then look at their covers)
+- It is entertaining with the brand name removed, and pointless with a rival's name put in
+
+Good: a croissant with five minutes left before the bin (a food-rescue app). Weak: "watch your progress climb" over a tour of features (any fitness app).
+
+## The shape of 61 seconds
+
+| Part | Time | Job |
+|---|---|---|
+| Hook | 0 to 3 | The main object, already in trouble or already strange, plus at most seven words. It moves from the first frame |
+| Turn | to about 12 | What is at stake, then the brand arrives **by name** |
+| Proof | to about 35 | The product doing it: one real screen or object, used by a visible tap or hand |
+| Signature | about 35 to 48 | The biggest picture and the biggest sound |
+| Weight | to about 54 | One true number, made out of the film's own objects |
+| End card | last 5 | Brand name large, what to do in plain words, unofficial note, and a last frame that flows into the first |
+
+Six to eight scenes, each a **different kind of picture**: close-up, wide view, flat screen, crowd, number, one object alone. If the same object returns, change its size, angle or state.
+
+Every scene has: **one** thing to look at, **one** short line, **one** movement that matters, and a named object that carries it into the next scene. If a scene feels empty, make the main thing bigger before adding another thing. If it feels crowded, delete before shrinking.
+
+## Joins
+
+No plain cuts or fades. Pick by meaning, and use each kind at most once per film:
+
+| Join | Works when |
+|---|---|
+| Dive through an opening | going inside the product |
+| Fall or fly with the object while the world changes | time or place changes |
+| Shape match: a ring becomes a wheel becomes a coin | two ideas are secretly the same |
+| Fold, unfold, crumple | paper, cloth, maps, packaging |
+| Shatter, then rebuild as something else | an old way is replaced |
+| Pour, stack or swarm into a word or number | many small things add up |
+| Colour floods out from a hit | the mood flips |
+| Pull back: the scene was inside something | a surprise about scale |
+
+The two sides must match in position, size, angle and speed on the join itself. Slow down before a join, not on it.
+
+## Movement
+
+- Things anticipate, move fast, then settle. `E.io` for travel, `E.out` for arrivals, `spring` for landings.
+- Big areas of bright and dark detail sweeping past quickly count as flashing. Use fewer, larger shapes or a slower camera.
+- A held line needs something alive beside it: a blink, a sway, a slow push in.
+- Aim for one clear change every second or two.
+
+## Words
+
+One heavy display font, at most seven words at a time, on screen for at least a second plus a third of a second per word. Keep them inside x 70 to 960 and y 220 to 1500, with a plain colour behind and clear space from every object. Numbers and brand names stay whole and still while being read. Buttons to tap sit above y 1300.
+
+## Sound
+
+`audio.py` reads the same `timeline.json`, so use `at('scene.hit')` and never type a time twice.
+
+- Each important movement gets two or three layers: a body (`thud`, `impact`), a character sound that fits the material (paper, wood, glass, cloth) and sometimes a sparkle. Quiet movement gets one soft sound or none.
+- `library` downloads 320 free effects once. `s.play(name, t)` lands the effect's own hit point on `t`.
+- Build two music styles with different instruments, not the same tune twice. Drop the music out just before the signature moment.
+- Repeat a sound only when its picture repeats, and vary its pitch.
+
+## Building
+
+- Each scene is one file in `source/scenes/`, with its times in `timeline.json`. Shared objects and any shape used on both sides of a join go in `film.js` or a file beside it. `template/video/` shows the format; the headers of `kit/*` list the helpers.
+- A frame depends only on `t`: no clock, no `Math.random`, no stored state. Use `rnd(i)`.
+- Look at `sheet VIDEO 1.2 3.4 …` after every scene, before starting the next.
+- Real depth (three.js) suits objects and places. Flat drawing suits screens and type. Do at least the main object in depth.
+- For worked examples: Black Orange (`videos/black-orange/`) has pages in 3D, a tunnel, a shatter and a number made of bricks. The Too Good To Go film, if it is on this computer, has a clay character, a rebuilt app screen, a folding street and a number made of food.

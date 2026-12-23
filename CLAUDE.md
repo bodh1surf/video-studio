@@ -1,23 +1,17 @@
 # Working in this repo
 
-Read README.md for layout and commands. A category's `brand.json` notes are rules, not suggestions.
+Making, changing or finishing a video? Follow `skill/promo-video/SKILL.md`. README.md has the layout and commands. A category's `brand.json` notes are rules, not suggestions, and `taste.md` records what the owner likes.
 
-## Starting a video
-- Use `studio.py new`; don't copy an old video by hand. New films import `kit`. The Black Orange promo predates the kit and is self-contained: leave it that way, and use it as a reference for advanced scenes (3D pages, tunnel, brick numbers, image layers in `cut.py`).
-- Put approvals, sources and feedback in `research/notes.md`.
+## Films
+- One folder per video, one file per scene (`source/scenes/`). All times live in `source/timeline.json`: picture and sound both read it. Never type a time into a scene or `audio.py`.
+- Black Orange predates this format and is self-contained. Leave its files as they are; use it as a reference for 3D pages, the tunnel, brick numbers and image layers (`cut.py`).
+- A frame depends only on `t`: no Date, Math.random or stored state. Use `rnd(i)`. Pieces are rendered separately and saved, so anything else breaks at the joins.
+- Guard radii and sizes against going negative: one bad frame stops a whole piece.
 
-## House style
-- One unbroken shot. Each scene becomes the next through a visible object, never a cut or crossfade.
-- 120 BPM: moves land on half seconds. Sound lands one frame after picture. Keep times in `film.js` and `audio.py` in step.
-- Vertical text stays inside x 80-1000, y 230-1560, clear of Reels and TikTok controls. Main lines stay readable for at least a second.
-- Facts and figures come from the client's own material. Never alter a real person's face or photo.
-- Sound is synthesised, so there is nothing to license.
+## Shared tools
+- `kit/` and `tools/` serve every video. After changing them, run a draft and review of the template film, and `studio.py check website-promo`.
 
-## Rules for film code
-- A frame depends only on `t`: no Date, Math.random or stored state. Use `rnd(i)`. Rendering runs in 8 separate parts, so anything else breaks at the joins.
-- Guard radii and sizes against going negative; one bad frame stops a whole part.
-
-## Before calling it finished
-- `sheet` at the middle of every transition and look at it. Then `render`; all checks must pass. Look at any "fast changes" it lists.
+## Privacy
+- New videos are ignored by git. Only add one (a line in `.gitignore`) when the owner says it can be public.
+- Commit working steps locally. Ask before pushing. Never commit other people's videos, photos or `library/`.
 - Raise `version` instead of using `--replace` once a version has been shared.
-- Commit source and finals together. Never commit other people's reference videos.

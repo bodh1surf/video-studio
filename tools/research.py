@@ -1,9 +1,14 @@
 """Gathers public facts, screens, colours and fonts for a brand. Used by: studio.py research VIDEO "NAME or LINK" [--pick N] [--country gb]"""
-import json,re,sys,io,html,urllib.request,urllib.parse,collections
+import json,re,sys,io,time,urllib.request,urllib.parse,collections
 from pathlib import Path
 UA={'User-Agent':'Mozilla/5.0'}
 def get(u): return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=30).read()
-def itunes(term,cc,n=6): return json.loads(get('https://itunes.apple.com/search?'+urllib.parse.urlencode(dict(term=term,entity='software',country=cc,limit=n))))['results']
+def itunes(term,cc,n=6):
+    for k,t in enumerate([term,term,norm(term),term.lower()]):      # the store sometimes answers with nothing: ask again
+        r=json.loads(get('https://itunes.apple.com/search?'+urllib.parse.urlencode(dict(term=t,entity='software',country=cc,limit=n))))['results']
+        if r: return r
+        time.sleep(1.5*(k+1))
+    return []
 norm=lambda s:re.sub(r'[^a-z0-9]','',s.lower())
 def host(u): return urllib.parse.urlparse(u).netloc.removeprefix('www.')
 def pick_app(term,cc,pick,strict):
@@ -21,7 +26,7 @@ for(const e of document.querySelectorAll('body *')){const r=e.getBoundingClientR
 const top=(o,n)=>Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,n);
 return{colours:top(C,10),fonts:top(F,6),images:[...document.images].filter(i=>i.naturalWidth>500).map(i=>[i.currentSrc,i.naturalWidth,i.naturalHeight,i.alt]).slice(0,40),
  logos:[...document.querySelectorAll('header svg,nav svg,a[href="/"] svg')].slice(0,3).map(s=>s.outerHTML).filter(s=>s.length<60000),links:[...document.querySelectorAll('a[href]')].map(a=>a.href.split('#')[0]),text:document.body.innerText}}'''
-def run(out,query,pick=None,cc='gb',pages=12):
+def run(out,query,pick=None,cc='gb',pages=9):
     from playwright.sync_api import sync_playwright
     from PIL import Image
     out=Path(out); [ (out/d).mkdir(parents=True,exist_ok=True) for d in('store','screens','pages') ]
@@ -46,10 +51,10 @@ def run(out,query,pick=None,cc='gb',pages=12):
             words=r'about|feature|how|product|service|pricing|price|press|brand|media|impact|mission|contact|work|shop'
             while todo and len(seen)<pages:
                 todo.sort(key=lambda u:(u!=site,not re.search(words,u),len(u))); u=todo.pop(0); seen.add(u)
-                try: pg.goto(u,wait_until='load',timeout=30000); pg.wait_for_timeout(1500)
+                try: pg.goto(u,wait_until='domcontentloaded',timeout=20000); pg.wait_for_timeout(2200)
                 except Exception as e: S.append(f'- Could not open {u}: {str(e)[:80]}'); continue
                 site_host=host(pg.url) if len(seen)==1 else site_host
-                for t in('Reject all','Reject All','Decline all','Decline','Necessary only','Only necessary','Use necessary cookies only','Refuse'):
+                for t in() if len(seen)>1 else('Reject all','Reject All','Decline all','Decline','Necessary only','Only necessary','Use necessary cookies only','Refuse'):
                     try: pg.get_by_role('button',name=t,exact=True).first.click(timeout=250); pg.wait_for_timeout(400); break
                     except Exception: pass
                 n=f'{len(seen):02d}-'+(re.sub(r'[^a-z0-9]+','-',urllib.parse.urlparse(u).path.lower()).strip('-')[:40] or 'home')

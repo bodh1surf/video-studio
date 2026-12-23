@@ -1,0 +1,8 @@
+{
+  "bpm": 120,
+  "unit": "beats",
+  "scenes": [
+    { "id": "question", "length": 6, "hits": { "start": 0, "line": 5.5 } },
+    { "id": "answer", "length": 10, "hits": { "land": 0, "button": 3.8 } }
+  ]
+}

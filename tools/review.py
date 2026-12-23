@@ -41,6 +41,8 @@ def run(v,m,f):
     ch=(np.abs(G[10:]-G[:-10])>3).mean((1,2))     # share of the picture that is different a third of a second later; film grain stays under 3
     for a,b in runs(ch<.002,1.2): must.append((a,f'nothing moves from {a:.1f}s to {b+.33:.1f}s'))
     for a,b in runs(det<.9,.45): must.append((a,f'almost empty screen from {a:.1f}s to {b:.1f}s'))
+    mid=V[:,round(h*.26):round(h*.81)].astype(float); bg=np.median(mid.reshape(len(mid),-1,3),1)[:,None,None]; fill=(np.abs(mid-bg).max(3)>16).mean((1,2))     # share of the middle of the picture that isn't plain background
+    for a,b in runs(np.convolve(fill,np.ones(5)/5,'same')<.13,.8): must.append((a,f'nearly empty picture from {a:.1f}s to {b:.1f}s: make the main thing bigger, or cut to under half a second'))
     P=np.pad(mv,2,constant_values=1e9); big=(mv>14)&(mv>3.5*P[1:-3])&(mv>2.2*P[3:-1])     # a hard cut, or an object that jumps for a frame or for good
     small=(mv>2)&(mv>1.8*P[1:-3])&(mv>1.8*np.minimum(P[3:-1],P[4:])); last=-9
     for k in np.where(big|small)[0]:
@@ -78,6 +80,7 @@ def run(v,m,f):
         n=(len(x)-512)//hop; F=np.abs(np.fft.rfft(np.lib.stride_tricks.sliding_window_view(x,512)[::hop][:n]*np.hanning(512))); L=np.log1p(200*F); return np.concatenate([[0]*3,np.maximum(0,L[3:]-L[:-3]).mean(1)])
     from studio import subprocess as _; fx=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',str(wav),'-ac','1','-ar','16000','-f','f32le','-'],capture_output=True).stdout,np.float32); ox,of=onset(x),onset(fx)
     for n,t in tl.hits().items():
+        if t<.05 and np.abs(fx[:1600]).max()>.05: continue     # a sound on the very first frame has no quiet before it to rise from
         c=int((t+1/60)*200-256/80); a=max(0,c-60); seg=of[a:c+61]
         if not len(seg): continue
         k=int(seg.argmax()); near=of[max(0,c-9):c+13].max(); typical=np.median(of[max(0,c-300):c+300])

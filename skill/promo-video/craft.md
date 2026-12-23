@@ -32,7 +32,7 @@ Write five different opening lines and first pictures, then choose. The winner d
 - **Opens a question** the viewer needs answered, about them or about something about to go wrong. "This croissant has 5 minutes left" and "Who read your letter first?" do; "This island makes honey" is a calm statement
 - **Shows the real product or the main object** big in the first frame, good enough to want
 - **Changes the whole picture three times by second 2** (colour, object, state or view), each on a beat. A slow camera move does not count
-- **Pays off a small surprise by second 4** (a word turning into another, a sudden loss), while the big question stays open until the signature moment
+- **Pays off a small surprise by second 4** (a word turning into another, a sudden loss), while the big question stays open until the product answers it
 
 An establishing view of a place, a slow glide, or a frame that is mostly empty never opens a film.
 
@@ -54,6 +54,15 @@ The opening scene has the most beats of all. The first frame already shows the w
 ### Each scene
 
 At any moment there is **one** thing to look at, **one** short line and **one** movement that matters. Through a scene the same main object goes through its beats: change its state, view or size before adding a new object. A second line replaces the first, never joins it. A named object carries into the next scene. If a scene feels empty, make the main thing bigger before adding another thing. If it feels crowded, delete before shrinking.
+
+### Making people want it
+
+- **A picture of an idea is not enough.** Show the product itself working, large and readable, by about second 5 of the sample and second 20 of the film.
+- **Answer the opening question on screen with something specific.** "What did you pay last time?" ends with a price, not a slogan.
+- **Every transformation tells something new.** When the main object changes shape, the new shape is the next benefit: a tick becomes the timer it starts, the timer's ring becomes the chart.
+- **End on what the viewer gains**, then the logo.
+- **Give the signature change time:** at least 1.5 seconds of visible change, then hold the result for a second at most.
+- **Keep the main object whole.** A cropped close-up of a plain part (a bar, a strap, an edge) looks like nothing is happening. The object fills at least a third of the space under the words.
 
 ### The surprise
 
@@ -79,7 +88,7 @@ The two sides must match in position, size, angle and speed on the join itself. 
 ## Movement
 
 - Things anticipate, move fast, then settle. `E.io` for travel, `E.out` for arrivals, `spring` for landings.
-- Big areas of bright and dark detail sweeping past quickly count as flashing. Use fewer, larger shapes or a slower camera.
+- Big areas of bright and dark detail sweeping past quickly count as flashing. Use fewer, larger shapes or a slower camera. When the background changes colour on beats, step from light to dark or dark to light once, not back and forth.
 - A held line needs something alive beside it: a blink, a sway, a slow push in.
 
 ## Words

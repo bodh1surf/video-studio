@@ -28,13 +28,13 @@ Create `research/progress.md` when the video starts, with these stages as tick b
 
 The user judges it as a finished film, so make it one:
 
-- **Its own short film, 8 to 10 seconds: opening, `bridge`, signature moment.** While sampling, `timeline.json` holds only those scenes and `duration` in `video.json` is their total, so `draft` and `review` work on it. The two sit far apart in the full film, so `bridge` is a real join under a second long (see Joins in [craft.md](craft.md)): no cut, no blank frame. Remove it after the yes. Build the signature scene at the length and beats it will have in the film.
-- **Dense.** Write the list of beats for both scenes before building (see Pace in craft.md).
-- **Reviewed.** Go round `draft`, `review` and your own viewings at least twice, until no must-fix is left. Look hard for held pictures, words cropped or touching things, tiny labels, and smoke or glows that read as blobs.
+- **Its own short film, 10 to 12 seconds: opening, the product doing its job, signature moment.** The middle scene (`proof`) takes 3 to 4 seconds and shows the real screen or object in use, answering the opening's question with something specific: a price, a number, a finished result. Without it people admire the idea and still don't want the product. While sampling, `timeline.json` holds only those scenes and `duration` in `video.json` is their total, so `draft` and `review` work on it. These scenes sit apart in the full film, so join each to the next with a real join under a second long (see Joins in [craft.md](craft.md)): no cut, no blank frame, including the last frame. Build the signature scene at the length and beats it will have in the film.
+- **Dense.** Write the list of beats for all three scenes before building (see Pace in craft.md).
+- **Reviewed.** No critic yet: the user is the critic of the sample. Go round `draft`, `review` and your own viewings at least twice, until no must-fix is left. Look hard for held pictures, words cropped or touching things, tiny labels, and smoke or glows that read as blobs.
 
 Send one message containing, in this order:
 
-1. `sample-a.mp4` and `sample-b.mp4`: the same 8 to 10 seconds with two clearly different music styles (`sample VIDEO --scenes opening,bridge,signature`)
+1. `sample-a.mp4` and `sample-b.mp4`: the same film with two clearly different music styles (`sample VIDEO --scenes opening,proof,signature`)
 2. The three ideas, one line each, with the chosen one marked
 3. The scene table: time, picture, words, what carries it into the next scene, sound
 4. What they must know: missing material, not enough for 61 seconds, unofficial concept, permission needed

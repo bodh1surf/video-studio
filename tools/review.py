@@ -18,6 +18,13 @@ def flashing(v,fps):
         if not bad.any(): break
         k=int(np.where(bad,area,0).argmax()); out.append((float(area[k]),k/fps))
     return out
+def sparse(fill,fps):
+    """Stretches where, over any second and a half, the middle of the picture is mostly plain background. Something passing through doesn't reset it."""
+    w=int(1.5*fps); n=np.cumsum(np.r_[0,fill<.13]); bad=(n[w:]-n[:-w])>=.65*w; out=[]
+    for i in np.where(bad)[0]:
+        if out and i/fps<=out[-1][1]: out[-1][1]=(i+w)/fps
+        else: out.append([i/fps,(i+w)/fps])
+    return out
 def run(v,m,f):
     from PIL import Image,ImageDraw; from playwright.sync_api import sync_playwright; from studio import page,ROOT; import build
     if not f.exists(): sys.exit(f'{f.name} does not exist yet: run draft or render first.')
@@ -42,7 +49,7 @@ def run(v,m,f):
     for a,b in runs(ch<.002,1.2): must.append((a,f'nothing moves from {a:.1f}s to {b+.33:.1f}s'))
     for a,b in runs(det<.9,.45): must.append((a,f'almost empty screen from {a:.1f}s to {b:.1f}s'))
     mid=V[:,round(h*.26):round(h*.81)].astype(float); bg=np.median(mid.reshape(len(mid),-1,3),1)[:,None,None]; fill=(np.abs(mid-bg).max(3)>16).mean((1,2))     # share of the middle of the picture that isn't plain background
-    for a,b in runs(np.convolve(fill,np.ones(5)/5,'same')<.13,.8): must.append((a,f'nearly empty picture from {a:.1f}s to {b:.1f}s: make the main thing bigger, or cut to under half a second'))
+    for a,t in sparse(fill,fps): look.append((a,f'nearly empty picture for most of {a:.1f}s to {t:.1f}s: unless the emptiness is the point, make the main thing bigger or cut the shot short'))
     P=np.pad(mv,2,constant_values=1e9); big=(mv>14)&(mv>3.5*P[1:-3])&(mv>2.2*P[3:-1])     # a hard cut, or an object that jumps for a frame or for good
     small=(mv>2)&(mv>1.8*P[1:-3])&(mv>1.8*np.minimum(P[3:-1],P[4:])); last=-9
     for k in np.where(big|small)[0]:

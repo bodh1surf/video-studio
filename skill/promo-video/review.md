@@ -1,6 +1,6 @@
 # Review
 
-Run `draft VIDEO`, then `review VIDEO`. It measures flashing, empty moments, jumps, reading time, TikTok's button areas, overlapping words and late sounds, and writes `source/out/review/report.md` plus pictures. The tool finds what can be measured. The viewings find the rest.
+Run `draft VIDEO`, then `review VIDEO`. It measures flashing, empty moments, jumps, reading time, TikTok's button areas, overlapping words and late sounds, and writes `source/out/review/report.md` plus pictures. Treat every "nearly empty picture" line as a must-fix unless `notes.md` says why the emptiness is the point: blind judges marked films down for it every time. The tool finds what can be measured. The viewings find the rest.
 
 ## Each round
 

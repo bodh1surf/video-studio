@@ -8,7 +8,7 @@ export const spring=(t,f=3,d=6)=>t<=0?0:1-Math.exp(-d*t)*Math.cos(f*2*Math.PI*t)
 export async function stage(){
  const [video,brand]=await Promise.all(['../video.json','../../brand.json'].map(async u=>{const r=await fetch(u);if(!r.ok)throw Error('missing '+u);return r.json()}));
  const {width:W,height:H}=video,query=new URLSearchParams(location.search),K=+query.get('scale')||1,C=brand.colours,U=Math.min(W,H)/1080;                              // U scales sizes between formats
- for(const[n,f]of Object.entries(brand.fonts)){const ff=new FontFace(n==='mono'?'KitMono':'KitText',`url(${f})`,{weight:'100 900'});document.fonts.add(await ff.load())}
+ for(const[n,f]of Object.entries(brand.fonts)){const ff=new FontFace(n==='mono'?'KitMono':n==='text'?'KitText':'Kit-'+n,`url(${f})`,{weight:'100 900'});document.fonts.add(await ff.load())}
  const cv=document.getElementById('c');cv.width=W*K;cv.height=H*K;const out=cv.getContext('2d'),fc=new OffscreenCanvas(W*K,H*K),g=fc.getContext('2d');
  const rgb=[1,3,5].map(i=>parseInt(C.accent.slice(i,i+2),16)).join();
  const font=(sz,wt=600,mono)=>{g.font=`${wt} ${sz}px ${mono?'KitMono':'KitText'}`;g.letterSpacing=mono?`${sz*.06}px`:`${-sz*.04}px`;g.textBaseline='alphabetic'};

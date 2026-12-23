@@ -71,7 +71,7 @@ def cmd_sheet(a):
     from playwright.sync_api import sync_playwright
     from PIL import Image,ImageDraw
     v=find(a.video); m=load(v/'video.json'); ts=[float(x) for x in a.rest] or [m['duration']*(i+.5)/24 for i in range(24)]
-    w=300; h=round(w*m['height']/m['width']); c=6; im=Image.new('RGB',(c*w,-(-len(ts)//c)*h),(60,60,60)); d=ImageDraw.Draw(im)
+    w,c=(300,6) if len(ts)>8 else (460,4); h=round(w*m['height']/m['width']); im=Image.new('RGB',(c*w,-(-len(ts)//c)*h),(60,60,60)); d=ImageDraw.Draw(im)
     with sync_playwright() as p:
         b,pg=page(p,v,m)
         for i,t in enumerate(ts): im.paste(Image.open(io.BytesIO(base64.b64decode(pg.evaluate('([t])=>grab(t,3)',[t])))).resize((w-4,h-4)),(i%c*w,i//c*h)); d.text((i%c*w+6,i//c*h+4),f'{t:.2f}',fill=(0,255,255))

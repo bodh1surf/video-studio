@@ -25,13 +25,23 @@ class Score:
         if i<0 or not len(x): return
         st=np.stack([x*np.cos((pan+1)*np.pi/4),x*np.sin((pan+1)*np.pi/4)],1)*gain; s.bus[bus][0][i:i+len(x)]+=st; s.bus[bus][1][i:i+len(x)]+=st*room
     def sample(s,name,gain_to=.8):
-        """a recorded effect from library/, lined up so its loudest attack lands on the time you give"""
+        """a recorded effect from library/ as raw sound"""
         f=next(iter(sorted(LIB.rglob(name+'.*'))),None)
         if not f: raise SystemExit(f'No sound called {name}. Run: python tools/studio.py library')
         x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',str(f),'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).astype(float); return x/max(np.abs(x).max(),1e-9)*gain_to
+    def play(s,name,t,gain=.3,pan=0,room=.1,bus='fx',rate=1):
+        """a recorded effect placed so its sync point (the hit, or the middle of a whoosh) lands exactly on t"""
+        x=s.sample(name); d=next((q for q in s._kit() if q['id']==name),None); a=d['sync']['at'] if d else int(np.abs(x).argmax())/SR
+        if rate!=1: x=np.interp(np.arange(0,len(x)-1,rate),np.arange(len(x)),x); a/=rate
+        t=(s.tl.at(t) if isinstance(t,str) else t)-a
+        if t<-1/60: x=x[int(-t*SR):]; t=-1/60
+        s.fx(x,t,gain,pan,room,bus)
+    def _kit(s):
+        if not hasattr(s,'_k'): s._k=json.loads((LIB/'sfx-kit/sounds.json').read_text(encoding='utf8'))['sounds']
+        return s._k
     def duck(s,t,depth=.6,hold=.25):
         """dip the music for a moment so a big hit has room"""
-        t=s.tl.at(t) if isinstance(t,str) else t; n=np.arange(s.n)/SR; s.bus['music']*=(1-depth*np.where(n<t,np.exp((n-t)/.02),np.exp(-np.maximum(n-t-hold,0)/.25)))[None,:,None]
+        t=s.tl.at(t) if isinstance(t,str) else t; n=np.arange(s.n)/SR; s.bus['music']*=(1-depth*np.where(n<t,np.exp(np.minimum(n-t,0)/.02),np.exp(-np.maximum(n-t-hold,0)/.25)))[None,:,None]
     # --- instruments
     def pluck(s,m,d=.5): t=T(d*4); f=hz(m); return (np.sin(2*np.pi*f*t)+.45*np.sin(4*np.pi*f*t)*np.exp(-t*9))*np.minimum(t/.003,1)*np.exp(-t/(d*.55))
     def bell(s,m,d=1.4): t=T(d*3); f=hz(m); return np.sin(2*np.pi*f*t+1.6*np.exp(-t*5)*np.sin(2*np.pi*f*3.5*t))*np.minimum(t/.002,1)*np.exp(-t/(d*.5))

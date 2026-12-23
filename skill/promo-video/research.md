@@ -17,10 +17,14 @@ If several products match, ask which one: that question is worth stopping for. I
 - [ ] One sentence: what it does, for whom, and what is at stake for them
 - [ ] Three to five selling points and every number you may show, each with a link, in `notes.md`
 - [ ] Logo, colours, font and tone of voice, in `brand.json`
-- [ ] Five or more clear screens or product views
+- [ ] Five or more clear screens or product views. For something you can hold, open its product pages and save the largest clean photos of the product itself, in several colours or kinds
 - [ ] What it must not say: prices that go out of date, claims that only hold in one country, "everything is free" when a paid plan exists
 
 Missing something that matters? Ask the user for it at the sample at the latest.
+
+## Real product pictures
+
+If the brand sells a thing, the film shows the **real thing**, large and sharp, within the first 3 seconds and again near the end. Use the brand's own product photos, cut out cleanly: enlarge every edge and look for jagged lines, clipped tags and leftover background. A drawn stand-in for the product needs to look as good as the photo; if it doesn't, use the photo. Leave out photos with faces.
 
 ## Rebuilding screens
 

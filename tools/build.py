@@ -46,5 +46,5 @@ def build(v,m,draft=False,only=None,workers=4):
     keep={x[4].name for x in P}     # clear out pieces nothing has used for a while; recent ones may belong to the other quality or an undo
     for f in (O/'pieces').glob('*.mp4'):
         if f.name in keep: os.utime(f)
-        elif time.time()-f.stat().st_mtime>6*3600: f.unlink()
+        elif time.time()-f.stat().st_mtime>14*86400: f.unlink()
     L=O/'pieces.txt'; L.write_text(''.join(f"file 'pieces/{x[4].name}'\n" for x in P)); return L,q

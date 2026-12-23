@@ -23,9 +23,9 @@ Fix, draft again, look again. The viewings must be of the newest draft: a fix of
 - a critic has seen a draft, and new pictures show each of its must-fix points gone
 - no must-fix is left
 
-If those fixes changed the story or a whole scene, send a new critic first. Note in `progress.md` which draft each critic saw. The same applies after the final video's critic: fix, render again, look again.
+If those fixes changed the story or a whole scene, send a new critic first (on the last draft, the three critics below count as this). Note in `progress.md` which draft each critic saw. The same applies after the final video's critic: fix, render again, look again.
 
-Dismiss a "Must fix" line in `report.md` only when the pictures show it is harmless, and write the reason in `progress.md`. After five rounds, stop and tell the user exactly what remains.
+Dismiss a "Must fix" line in `report.md` only when the pictures show it is harmless, and write the reason in `progress.md`. After five rounds (one round is a draft plus its viewings), stop and tell the user exactly what remains.
 
 ## Things the tool can't see
 

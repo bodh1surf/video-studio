@@ -20,10 +20,21 @@ Good: a croissant with five minutes left before the bin (a food-rescue app). Wea
 | Turn | to about 12 | What is at stake, then the brand arrives **by name** |
 | Proof | to about 35 | Two or three scenes: the product used by a visible tap or hand on one real screen (at most 10 seconds), then what that action causes in the film's world. One action and its result, not several features |
 | Signature | about 35 to 48 | A short build-up, then the signature moment as its own scene of 4 to 6 seconds: the biggest picture and the biggest sound |
-| Weight | to about 56 | One true number, made out of the film's own objects |
+| Weight | to about 56 | One true number, made out of the film's own objects. If no sourced number exists, use one true fact in words; never invent a number |
 | End card | last 5 | Brand name large, what to do in plain words, unofficial note, and a last frame that flows into the first |
 
 Six to eight scenes, each a **different kind of picture**: close-up, wide view, flat screen, crowd, number, one object alone. If the same object returns, change its size, angle or state.
+
+### The first three seconds
+
+Write five different opening lines and first pictures, then choose. The winner does all of these:
+
+- **Opens a question** the viewer needs answered, about them or about something about to go wrong. "Who made your jeans?" and "This croissant has 5 minutes left" do; "This town made jeans" is a calm statement
+- **Shows the real product or the main object** big in the first frame, good enough to want
+- **Changes the whole picture three times by second 2** (colour, object, state or view), each on a beat. A slow camera move does not count
+- **Pays off a small surprise by second 4** (a word turning into another, a sudden loss), while the big question stays open until the signature moment
+
+An establishing view of a place, a slow glide, or a frame that is mostly empty never opens a film.
 
 ### Pace
 
@@ -44,6 +55,10 @@ The opening scene has the most beats of all. The first frame already shows the w
 
 At any moment there is **one** thing to look at, **one** short line and **one** movement that matters. Through a scene the same main object goes through its beats: change its state, view or size before adding a new object. A second line replaces the first, never joins it. A named object carries into the next scene. If a scene feels empty, make the main thing bigger before adding another thing. If it feels crowded, delete before shrinking.
 
+### The surprise
+
+The strongest endings change what you thought you were watching: the valley was the knee of a pair of jeans. Aim for one, hold it at least a second, and frame it so the clue still reads at phone size.
+
 ## Joins
 
 No plain cuts or fades. Pick by meaning, and use each kind at most once per film:
@@ -59,7 +74,7 @@ No plain cuts or fades. Pick by meaning, and use each kind at most once per film
 | Colour floods out from a hit | the mood flips |
 | Pull back: the scene was inside something | a surprise about scale |
 
-The two sides must match in position, size, angle and speed on the join itself. Slow down before a join, not on it.
+The two sides must match in position, size, angle and speed on the join itself. Slow down before a join, not on it. A join takes under a second, and the frame is never nearly empty for longer than half a second.
 
 ## Movement
 
@@ -71,7 +86,7 @@ The two sides must match in position, size, angle and speed on the join itself. 
 
 One heavy display font, at most seven words at a time, on screen for at least a second plus a third of a second per word. Keep them inside x 70 to 960 and y 220 to 1500, with a plain colour behind and clear space from every object. Time the whole sentence yourself: the review tool is more lenient and times each line separately. Numbers and brand names stay whole and still while being read. Buttons to tap sit above y 1300.
 
-The end card is the one exception to seven words: brand name first, then one instruction of at most five words, then a short note such as "Unofficial fan concept", smaller but readable on a phone. Hold all three together for at least 2 seconds.
+The end card is the one exception to seven words: brand name first, then one instruction of at most five words, then a short note, smaller but readable on a phone: "Unofficial fan concept", or the confirmed website or address if the brand approved the film. Hold all three together for at least 2 seconds.
 
 ## Sound
 
